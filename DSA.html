@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>AlgoPath — DSA 619 &amp; Core CS Prep Hub</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <div class="side-overlay" id="side-overlay"></div>
+
+  <!-- Original AlgoPath Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark">A</div>
+      <div style="min-width:0;">
+        <div class="brand-title">AlgoPath</div>
+        <div class="brand-sub">C++ &amp; STL Prep Hub</div>
+      </div>
+    </div>
+
+    <nav class="side-nav" id="side-nav">
+      <div class="nav-group-label">Prep</div>
+      <button class="nav-item" data-tab="dashboard"><span class="nav-ico">▦</span>Dashboard</button>
+      <button class="nav-item" data-tab="prephub"><span class="nav-ico">🗺️</span>Prephub</button>
+
+      <button class="nav-item expanded" id="nav-practice-toggle"><span class="nav-ico">⟨⟩</span>Practice<span class="nav-chev">⌄</span></button>
+      <div class="nav-sub-list" id="nav-practice-sub">
+        <button class="nav-item active" data-tab="problems"><span class="nav-ico">⚡</span>DSA (619)</button>
+        <button class="nav-item" data-subject="DBMS.html" data-subject-name="SQL & DBMS"><span class="nav-ico">🗄️</span>SQL / DBMS</button>
+        <button class="nav-item" data-subject="Aptitude.html" data-subject-name="Aptitude (Quants, Verbal, Logical)"><span class="nav-ico">🧮</span>Aptitude</button>
+        <button class="nav-item" data-subject="Operating System.html" data-subject-name="Operating System"><span class="nav-ico">⚙️</span>Operating System</button>
+        <button class="nav-item" data-subject="Computer Network.html" data-subject-name="Computer Networks"><span class="nav-ico">🌐</span>Computer Networks</button>
+        <button class="nav-item" data-subject="OOPs.html" data-subject-name="OOPs & LLD"><span class="nav-ico">🧱</span>OOPs &amp; LLD</button>
+        <button class="nav-item" data-subject="deep_learning.html" data-subject-name="Deep Learning, RAG & GenAI"><span class="nav-ico">🤖</span>Deep Learning</button>
+      </div>
+
+      <button class="nav-item" data-tab="potd"><span class="nav-ico">📅</span>POTD<span class="nav-pill potd">DAILY</span></button>
+      <button class="nav-item" data-tab="planly"><span class="nav-ico">🧭</span>Planly</button>
+      <button class="nav-item" data-tab="lists"><span class="nav-ico">📋</span>Custom Lists</button>
+      <button class="nav-item" data-tab="mentor"><span class="nav-ico">✨</span>AI Mentor</button>
+
+      <div class="nav-group-label">Practice Lab</div>
+      <button class="nav-item" data-tab="leaderboard"><span class="nav-ico">🏆</span>Leaderboard<span class="nav-pill" id="nav-rank-pill">—</span></button>
+      <button class="nav-item" data-tab="library"><span class="nav-ico">🧠</span>C++ STL Patterns</button>
+      <button class="nav-item" data-tab="quiz"><span class="nav-ico">🎯</span>Pattern Quiz</button>
+      <button class="nav-item" data-tab="interview"><span class="nav-ico">🧪</span>Mock Interview</button>
+      <button class="nav-item" data-tab="oa"><span class="nav-ico">🖥️</span>OA Tests</button>
+      <button class="nav-item" data-tab="insights"><span class="nav-ico">📊</span>Insights</button>
+
+      <div class="nav-group-label" id="nav-admin-label" hidden>Administration</div>
+      <button class="nav-item" data-tab="admin" id="nav-admin-btn" hidden><span class="nav-ico">🛡️</span>Admin Console<span class="nav-pill admin">ADMIN</span></button>
+    </nav>
+
+    <div class="side-footer">
+      <div class="side-mini-card">
+        <div class="side-mini-top"><span>Level <b id="side-lvl">1</b></span><span id="side-xp">0 XP</span></div>
+        <div class="bar sm"><div class="bar-fill" id="side-xp-bar"></div></div>
+        <div style="display:flex;justify-content:space-between;font-size:10.5px;color:var(--sub);margin-top:5px;">
+          <span id="side-daily-txt">Today: 0/3</span>
+          <span id="side-due-txt">0 due</span>
+        </div>
+      </div>
+      <button class="btn sm" id="side-auth-btn" style="width:100%;">↪ Log in / Sign up</button>
+    </div>
+  </aside>
+
+  <div class="main-col">
+    <header class="topbar">
+      <button class="hamburger" id="hamburger" aria-label="Menu">☰</button>
+      <div class="breadcrumb" id="breadcrumb"><span>Practice</span><span>/</span><b>DSA</b></div>
+      <div class="topbar-right">
+        <span class="cpp-pill">C++17 + STL</span>
+        <span class="stat-chip streak" title="Daily streak">🔥 <span id="top-streak">0</span></span>
+        <span class="stat-chip xp" title="XP">⚡ <span id="top-xp">0</span></span>
+        <span class="sync-pill" id="sync-pill">Guest</span>
+        <button class="top-icon-btn" id="zen-btn" title="Toggle Zen Mode">🧘</button>
+        <button class="top-icon-btn" id="focus-btn" title="Pomodoro Focus Timer">⏱</button>
+        <button class="top-icon-btn" id="theme-btn" title="Toggle theme (T)">☀️</button>
+        <button class="btn primary sm" id="auth-open-btn">Sign In</button>
+        <button class="user-pill" id="user-pill" hidden>
+          <span class="avatar" id="top-avatar">U</span>
+          <span class="u-name" id="top-uname">User</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="content">
+      <div class="zen-exit-banner">
+        <span>🧘 <b>Zen Mode Active</b> — Distraction-free solving enabled.</span>
+        <button class="btn sm primary" id="zen-exit-btn">Exit Zen Mode</button>
+      </div>
+
+      <div class="announcement" id="announcement-bar" hidden>
+        <span>📢</span><span id="announcement-txt" style="flex:1;"></span>
+      </div>
+      <div class="guest-banner" id="guest-banner" hidden>
+        <div><b>Log in / Sign up with email</b> to save progress, C++ drafts, Custom Lists, Planly tasks &amp; join the global Leaderboard.</div>
+        <div style="display:flex;gap:7px;">
+          <button class="btn primary sm" data-open-auth="register">Create Account</button>
+          <button class="btn sm" data-open-auth="login">Sign In</button>
+        </div>
+      </div>
+
+      <section id="view-dashboard" hidden></section>
+      <section id="view-prephub" hidden></section>
+      <section id="view-problems"></section>
+      <section id="view-workspace" hidden></section>
+      <section id="view-subject" hidden></section>
+      <section id="view-potd" hidden></section>
+      <section id="view-planly" hidden></section>
+      <section id="view-lists" hidden></section>
+      <section id="view-mentor" hidden></section>
+      <section id="view-leaderboard" hidden></section>
+      <section id="view-library" hidden></section>
+      <section id="view-quiz" hidden></section>
+      <section id="view-interview" hidden></section>
+      <section id="view-oa" hidden></section>
+      <section id="view-insights" hidden></section>
+      <section id="view-admin" hidden></section>
+    </main>
+
+    <footer class="app-footer">
+      <div class="footer-inner">
+        <div>
+          <div class="footer-credit"><span>Made with ❤️ by</span><strong>ANIKET KUMAR RAMAN</strong></div>
+          <div class="footer-note">AlgoPath · DSA 619 · SQL/DBMS · Aptitude · OS · CN · OOPs · Deep Learning · C++17 + STL</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span class="footer-note" id="footer-mode-note">Live sync active</span>
+          <button class="footer-admin-btn" id="footer-admin-btn">🛡️ Admin Section</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<!-- Focus Pomodoro Timer -->
+<div class="focus-widget" id="focus-widget" hidden>
+  <div style="display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:700;">
+    <span>⏱ Focus Timer</span>
+    <button class="modal-close" id="focus-close" style="width:22px;height:22px;font-size:12px;">✕</button>
+  </div>
+  <div class="focus-time" id="focus-time">25:00</div>
+  <div class="focus-btns" style="margin-bottom:7px;">
+    <button class="btn sm" data-focus-min="25">25m</button>
+    <button class="btn sm" data-focus-min="45">45m</button>
+    <button class="btn sm" data-focus-min="5">5m</button>
+  </div>
+  <div class="focus-btns">
+    <button class="btn primary sm" id="focus-start">Start</button>
+    <button class="btn sm" id="focus-reset">Reset</button>
+  </div>
+</div>
+
+<!-- Auth Modal -->
+<div class="modal-backdrop" id="auth-modal" hidden>
+  <div class="modal">
+    <div class="modal-head">
+      <div><h3 id="auth-modal-title">Welcome back</h3><p id="auth-modal-sub">Sign in with email to save progress &amp; rank on the leaderboard.</p></div>
+      <button class="modal-close" data-close="auth-modal">✕</button>
+    </div>
+    <div class="auth-tabs">
+      <button class="auth-tab active" data-auth-mode="login">Sign In</button>
+      <button class="auth-tab" data-auth-mode="register">Create Account</button>
+    </div>
+    <div class="form-error" id="auth-error" hidden></div>
+    <form id="auth-form">
+      <div class="form-group" id="auth-name-wrap" hidden><label>Full Name</label><input id="auth-name" type="text" placeholder="e.g. Rahul Kumar"></div>
+      <div class="form-group"><label>Email Address</label><input id="auth-email" type="email" placeholder="you@example.com" required></div>
+      <div class="form-group"><label>Password</label><div class="pw-wrap"><input id="auth-password" type="password" placeholder="Min 6 characters" required><button type="button" class="pw-toggle" data-toggle-pw="auth-password">👁</button></div></div>
+      <div class="form-row" id="auth-extra-wrap" hidden>
+        <div class="form-group"><label>College / Org</label><input id="auth-college" type="text" placeholder="Optional"></div>
+        <div class="form-group"><label>Target Company</label><input id="auth-target" type="text" placeholder="e.g. Google"></div>
+      </div>
+      <label class="opt-chk" id="auth-merge-wrap" style="margin-bottom:12px;"><input type="checkbox" id="auth-merge" checked> Merge my existing local progress into this account</label>
+      <button type="submit" class="btn primary" style="width:100%;padding:9px;" id="auth-submit-btn">Sign In</button>
+    </form>
+  </div>
+</div>
+
+<!-- Admin Login Modal -->
+<div class="modal-backdrop" id="admin-login-modal" hidden>
+  <div class="modal">
+    <div class="modal-head">
+      <div><h3>🛡️ Admin Section Login</h3><p>Managed by <b>ANIKET KUMAR RAMAN</b>. View all user details, ranks &amp; analytics.</p></div>
+      <button class="modal-close" data-close="admin-login-modal">✕</button>
+    </div>
+    <div class="form-error" id="admin-login-error" hidden></div>
+    <form id="admin-login-form">
+      <div class="form-group"><label>Admin Email</label><input id="admin-email" type="email" placeholder="Admin email" required></div>
+      <div class="form-group"><label>Admin Password</label><div class="pw-wrap"><input id="admin-password" type="password" placeholder="Password" required><button type="button" class="pw-toggle" data-toggle-pw="admin-password">👁</button></div></div>
+      <button type="submit" class="btn primary" style="width:100%;padding:9px;" id="admin-login-submit">Unlock Admin Console</button>
+    </form>
+  </div>
+</div>
+
+<!-- Profile Modal -->
+<div class="modal-backdrop" id="profile-modal" hidden>
+  <div class="modal">
+    <div class="modal-head"><div><h3>Account &amp; Profile</h3><p id="profile-email-sub"></p></div><button class="modal-close" data-close="profile-modal">✕</button></div>
+    <div class="form-error" id="profile-error" hidden></div>
+    <form id="profile-form">
+      <div class="form-group"><label>Display Name</label><input id="prof-name" type="text" required></div>
+      <div class="form-row">
+        <div class="form-group"><label>College</label><input id="prof-college" type="text"></div>
+        <div class="form-group"><label>Target Company</label><input id="prof-target" type="text"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Daily Goal</label><input id="prof-goal" type="number" min="1" max="30"></div>
+        <div class="form-group"><label>Role</label><input id="prof-role" type="text" disabled></div>
+      </div>
+      <div class="form-group"><label>Bio</label><textarea id="prof-bio" rows="2"></textarea></div>
+      <div class="form-row">
+        <div class="form-group"><label>Current Password (optional)</label><input id="prof-cur-pw" type="password"></div>
+        <div class="form-group"><label>New Password</label><input id="prof-new-pw" type="password"></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;gap:8px;">
+        <button type="button" class="btn danger" id="logout-btn">Sign Out</button>
+        <button type="submit" class="btn primary">Save Profile</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Public User Card Modal -->
+<div class="modal-backdrop" id="public-user-modal" hidden>
+  <div class="modal wide">
+    <div class="modal-head">
+      <div style="display:flex;align-items:center;gap:12px;"><div class="avatar xl" id="pub-avatar">U</div><div><h3 id="pub-name">Student</h3><p id="pub-meta"></p></div></div>
+      <button class="modal-close" data-close="public-user-modal">✕</button>
+    </div>
+    <div id="pub-body"></div>
+  </div>
+</div>
+
+<!-- Admin Inspect User Modal -->
+<div class="modal-backdrop" id="admin-user-modal" hidden>
+  <div class="modal wide">
+    <div class="modal-head"><div><h3 id="adm-u-name">User Details</h3><p id="adm-u-meta"></p></div><button class="modal-close" data-close="admin-user-modal">✕</button></div>
+    <div id="adm-u-body"></div>
+  </div>
+</div>
+
+<!-- Add to Custom List Modal -->
+<div class="modal-backdrop" id="add-list-modal" hidden>
+  <div class="modal">
+    <div class="modal-head"><div><h3>Save to Custom List</h3><p id="add-list-prob-name"></p></div><button class="modal-close" data-close="add-list-modal">✕</button></div>
+    <div id="add-list-body"></div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script src="data.js"></script>
+<script src="cpp_templates.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

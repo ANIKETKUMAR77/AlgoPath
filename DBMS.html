@@ -1,0 +1,432 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>DBMS</title>
+<script src="https://cdn.jsdelivr.net/npm/alasql@1/dist/alasql.min.js"></script>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--text:#161a24;--sub:#5f6b7a;--bd:#dfe3ec;--acc:#4f46e5;--ok:#15803d;--bad:#b91c1c;--chip:#eceffa;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1115;--card:#181b21;--text:#e8eaed;--sub:#9aa0a8;--bd:#2a2e37;--acc:#818cf8;--ok:#4ade80;--bad:#f87171;--chip:#212633}}
+:root[data-theme="dark"]{--bg:#0f1115;--card:#181b21;--text:#e8eaed;--sub:#9aa0a8;--bd:#2a2e37;--acc:#818cf8;--ok:#4ade80;--bad:#f87171;--chip:#212633}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 -apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:900px;margin:0 auto;padding:18px 14px 60px}h1{font-size:24px;margin:2px 0}.sub{color:var(--sub);font-size:13px}
+.top,.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.tabs{display:flex;gap:6px;margin:14px 0;flex-wrap:wrap}
+button,input{font:inherit;color:inherit}.tab,.btn{border:1px solid var(--bd);background:var(--card);padding:7px 14px;border-radius:9px;cursor:pointer}
+.tab.on,.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}:root[data-theme="dark"] .tab.on,:root[data-theme="dark"] .btn.pri{color:#0f1115}
+.bar{height:7px;background:var(--bd);border-radius:6px;overflow:hidden;margin:8px 0 14px}.bar i{display:block;height:100%;background:var(--acc)}
+input[type=search],input[type=number]{padding:8px 11px;border:1px solid var(--bd);border-radius:9px;background:var(--card);width:100%}input[type=number]{width:80px}
+textarea{font:13px/1.4 ui-monospace,Consolas,monospace;padding:9px;border:1px solid var(--bd);border-radius:9px;background:var(--card);color:var(--text);width:100%;resize:vertical}
+details{background:var(--card);border:1px solid var(--bd);border-radius:11px;margin:7px 0}summary{cursor:pointer;padding:11px 13px;font-weight:600;display:flex;gap:9px;align-items:center}
+.body{padding:0 14px 13px}.body ul{margin:4px 0 8px 18px;padding:0}.chip{font-size:11.5px;background:var(--chip);color:var(--sub);padding:1px 8px;border-radius:12px;font-weight:400}
+.ex{background:var(--chip);border-radius:8px;padding:8px 10px;font-size:13.5px;margin-top:6px}.card{background:var(--card);border:1px solid var(--bd);border-radius:11px;padding:13px;margin:8px 0}
+.sticky{position:sticky;top:env(safe-area-inset-top,0px);background:var(--card);border:1px solid var(--bd);border-radius:11px;padding:10px 13px;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tm{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}.tm.low{color:var(--bad)}.opt{display:block;padding:7px 10px;border:1px solid var(--bd);border-radius:8px;margin:5px 0;cursor:pointer}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,transparent)}
+.why{font-size:13.5px;color:var(--sub);margin-top:6px}.big{font-size:38px;font-weight:700}.ok{color:var(--ok)}.bad{color:var(--bad)}.hide{display:none}
+iframe{width:100%;height:calc(100vh - 130px);min-height:520px;border:1px solid var(--bd);border-radius:11px;background:#fff}
+table{border-collapse:collapse;font-size:13px}td,th{border:1px solid var(--bd);padding:2px 9px;text-align:center}th{background:var(--chip)}pre{background:var(--chip);padding:8px 10px;border-radius:8px;overflow-x:auto;font-size:13px;margin:6px 0}.tbw{display:inline-block;margin:4px 12px 4px 0;vertical-align:top}
+</style><link rel="stylesheet" href="subject-theme.css">
+</head><body>
+<div class="hub-topbar"><a class="hub-home" href="DSA.html">← Prep Hub</a><a class="" href="DSA.html">⚡ DSA (619)</a><a class="active" href="DBMS.html">🗄️ SQL & DBMS</a><a class="" href="Aptitude.html">🧮 Aptitude</a><a class="" href="Operating%20System.html">⚙️ OS</a><a class="" href="Computer%20Network.html">🌐 CN</a><a class="" href="OOPs.html">🧱 OOPs & LLD</a><a class="" href="deep_learning.html">🤖 Deep Learning</a><span class="hub-brand-tag">AlgoPath · C++ &amp; CS Hub</span></div>
+<script>if(window.self!==window.top)document.body.classList.add("in-iframe");</script>
+<div class="w">
+<div class="top"><div><h1>DBMS</h1><div class="sub">Revise fast, learn interview answers, test yourself, practise SQL.</div></div><button class="btn" onclick="theme()">Theme</button></div>
+<div class="tabs" id="tabs"></div>
+<div id="v-rev"></div><div id="v-int" class="hide"></div><div id="v-fl" class="hide"></div><div id="v-pl" class="hide"></div><div id="v-sb" class="hide"></div><div id="v-tst" class="hide"></div><div id="v-cs" class="hide"></div><div id="v-notes" class="hide"></div>
+<div id="v-sql" class="hide"><iframe sandbox="allow-scripts allow-same-origin" srcdoc="<!DOCTYPE html>
+<html lang=&quot;en&quot;>
+<head>
+<meta charset=&quot;UTF-8&quot;>
+<meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1, viewport-fit=cover&quot;>
+<title>SQL 150 — FAANG Interview Roadmap</title>
+<style>
+:root{
+  --bg:#f7f8fa; --card:#fff; --text:#1a1d23; --sub:#6b7280; --border:#e5e7eb;
+  --accent:#4f46e5; --easy:#16a34a; --med:#d97706; --hard:#dc2626; --done:#eef2ff;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme=&quot;light&quot;]){--bg:#0f1115;--card:#181b21;--text:#e8eaed;--sub:#9aa0a8;--border:#2a2e37;--done:#1c2230;}
+}
+:root[data-theme=&quot;dark&quot;]{--bg:#0f1115;--card:#181b21;--text:#e8eaed;--sub:#9aa0a8;--border:#2a2e37;--done:#1c2230;}
+*{box-sizing:border-box;}
+html{scroll-padding-top:env(safe-area-inset-top,0px);}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,Roboto,sans-serif;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+.wrap{max-width:900px;margin:0 auto;padding:20px 16px 60px;}
+h1{font-size:22px;margin:4px 0 2px;}
+.sub{color:var(--sub);font-size:13px;margin-bottom:16px;}
+.progress-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:16px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:5;}
+.progress-top{display:flex;justify-content:space-between;font-size:13px;color:var(--sub);margin-bottom:6px;}
+.bar{height:8px;border-radius:6px;background:var(--border);overflow:hidden;}
+.bar-fill{height:100%;background:var(--accent);width:0%;transition:width .25s;}
+.controls{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;}
+.btn{border:1px solid var(--border);background:var(--card);color:var(--text);padding:6px 11px;border-radius:8px;font-size:12.5px;cursor:pointer;}
+.btn.active{background:var(--accent);color:#fff;border-color:var(--accent);}
+.section-title{font-size:14px;font-weight:600;margin:18px 0 8px;color:var(--sub);text-transform:uppercase;letter-spacing:.04em;}
+.row{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:9px 12px;margin-bottom:6px;}
+.row.done{background:var(--done);opacity:.75;}
+.row.done a{text-decoration:line-through;}
+input[type=checkbox]{width:18px;height:18px;flex:none;accent-color:var(--accent);cursor:pointer;}
+.rnum{color:var(--sub);font-size:12px;width:26px;flex:none;text-align:right;}
+.rbody{flex:1;min-width:0;}
+a.title{color:var(--text);text-decoration:none;font-size:14px;font-weight:500;}
+a.title:hover{color:var(--accent);}
+.meta{font-size:11.5px;color:var(--sub);margin-top:2px;}
+.diff{font-weight:600;padding:1px 6px;border-radius:5px;font-size:10.5px;margin-right:6px;}
+.diff.Easy{color:var(--easy);background:color-mix(in srgb,var(--easy) 15%,transparent);}
+.diff.Medium{color:var(--med);background:color-mix(in srgb,var(--med) 15%,transparent);}
+.diff.Hard{color:var(--hard);background:color-mix(in srgb,var(--hard) 15%,transparent);}
+.hidden{display:none;}
+footer{text-align:center;color:var(--sub);font-size:12px;margin-top:24px;}
+</style>
+</head>
+<body>
+<div class=&quot;wrap&quot;>
+  <h1>🗂️ SQL 150 — FAANG Interview Roadmap</h1>
+  <div class=&quot;sub&quot;>100 core questions + 50 added for extra depth. Check off as you solve them — progress is saved on this device.</div>
+
+  <div class=&quot;progress-card&quot;>
+    <div class=&quot;progress-top&quot;><span id=&quot;pct-label&quot;>0 / 150 solved</span><span id=&quot;pct-num&quot;>0%</span></div>
+    <div class=&quot;bar&quot;><div class=&quot;bar-fill&quot; id=&quot;bar&quot;></div></div>
+  </div>
+
+  <div class=&quot;controls&quot;>
+    <button class=&quot;btn active&quot; data-f=&quot;all&quot;>All</button>
+    <button class=&quot;btn&quot; data-f=&quot;Easy&quot;>Easy</button>
+    <button class=&quot;btn&quot; data-f=&quot;Medium&quot;>Medium</button>
+    <button class=&quot;btn&quot; data-f=&quot;Hard&quot;>Hard</button>
+    <button class=&quot;btn&quot; data-f=&quot;todo&quot;>Not done</button>
+    <button class=&quot;btn&quot; id=&quot;reset-btn&quot; style=&quot;margin-left:auto;color:var(--hard);&quot;>Reset progress</button>
+  </div>
+
+  <div id=&quot;list&quot;></div>
+  <footer>Tap a title to open it on LeetCode · Data stored only in this browser</footer>
+</div>
+
+<script>
+// [id, leetcodeId, title, difficulty, focus]
+const Q1 = [
+[595,&quot;Big Countries&quot;,&quot;Easy&quot;,&quot;WHERE / filtering&quot;],[175,&quot;Combine Two Tables&quot;,&quot;Easy&quot;,&quot;LEFT JOIN&quot;],
+[584,&quot;Find Customer Referee&quot;,&quot;Easy&quot;,&quot;NULL / filtering&quot;],[586,&quot;Customer Placing the Largest Number of Orders&quot;,&quot;Easy&quot;,&quot;COUNT / GROUP BY&quot;],
+[1148,&quot;Article Views I&quot;,&quot;Easy&quot;,&quot;DISTINCT&quot;],[620,&quot;Not Boring Movies&quot;,&quot;Easy&quot;,&quot;WHERE / MOD&quot;],
+[183,&quot;Customers Who Never Order&quot;,&quot;Easy&quot;,&quot;LEFT JOIN / NULL&quot;],[182,&quot;Duplicate Emails&quot;,&quot;Easy&quot;,&quot;GROUP BY / HAVING&quot;],
+[1050,&quot;Actors and Directors Who Cooperated At Least Three Times&quot;,&quot;Easy&quot;,&quot;GROUP BY / HAVING&quot;],[607,&quot;Sales Person&quot;,&quot;Easy&quot;,&quot;JOIN / filtering&quot;],
+[596,&quot;Classes More Than 5 Students&quot;,&quot;Easy&quot;,&quot;HAVING&quot;],[1693,&quot;Daily Leads and Partners&quot;,&quot;Easy&quot;,&quot;COUNT DISTINCT&quot;],
+[1729,&quot;Find Followers Count&quot;,&quot;Easy&quot;,&quot;GROUP BY&quot;],[1741,&quot;Find Total Time Spent by Each Employee&quot;,&quot;Easy&quot;,&quot;SUM / GROUP BY&quot;],
+[1075,&quot;Project Employees I&quot;,&quot;Easy&quot;,&quot;AVG / JOIN&quot;],[1251,&quot;Average Selling Price&quot;,&quot;Easy&quot;,&quot;JOIN / weighted average&quot;],
+[1173,&quot;Immediate Food Delivery I&quot;,&quot;Easy&quot;,&quot;CASE / percentage&quot;],[1211,&quot;Queries Quality and Percentage&quot;,&quot;Easy&quot;,&quot;AVG / CASE&quot;],
+[1633,&quot;Percentage of Users Attended a Contest&quot;,&quot;Easy&quot;,&quot;percentage / GROUP BY&quot;],[1581,&quot;Customer Who Visited but Did Not Make Any Transactions&quot;,&quot;Easy&quot;,&quot;LEFT JOIN&quot;],
+[1068,&quot;Product Sales Analysis I&quot;,&quot;Easy&quot;,&quot;JOIN&quot;],[1069,&quot;Product Sales Analysis II&quot;,&quot;Easy&quot;,&quot;JOIN / SUM&quot;],
+[1280,&quot;Students and Examinations&quot;,&quot;Easy&quot;,&quot;multiple JOINs&quot;],[1378,&quot;Replace Employee ID With The Unique Identifier&quot;,&quot;Easy&quot;,&quot;LEFT JOIN&quot;],
+[1661,&quot;Average Time of Process per Machine&quot;,&quot;Easy&quot;,&quot;SELF JOIN&quot;],[570,&quot;Managers with at Least 5 Direct Reports&quot;,&quot;Medium&quot;,&quot;SELF JOIN / GROUP BY&quot;],
+[1158,&quot;Market Analysis I&quot;,&quot;Medium&quot;,&quot;JOIN / aggregation&quot;],[1045,&quot;Customers Who Bought All Products&quot;,&quot;Medium&quot;,&quot;GROUP BY / HAVING&quot;],
+[1179,&quot;Reformat Department Table&quot;,&quot;Easy&quot;,&quot;CASE / conditional aggregation&quot;],[1393,&quot;Capital Gain/Loss&quot;,&quot;Easy&quot;,&quot;CASE / SUM&quot;],
+[1407,&quot;Top Travellers&quot;,&quot;Easy&quot;,&quot;JOIN / COALESCE&quot;],[1484,&quot;Group Sold Products By The Date&quot;,&quot;Easy&quot;,&quot;GROUP_CONCAT&quot;],
+[1517,&quot;Find Users With Valid E-Mails&quot;,&quot;Easy&quot;,&quot;REGEX&quot;],[1527,&quot;Patients With a Condition&quot;,&quot;Easy&quot;,&quot;string filtering&quot;],
+[1667,&quot;Fix Names in a Table&quot;,&quot;Easy&quot;,&quot;string functions&quot;],[1683,&quot;Invalid Tweets&quot;,&quot;Easy&quot;,&quot;string length&quot;],
+[1789,&quot;Primary Department for Each Employee&quot;,&quot;Easy&quot;,&quot;CASE / aggregation&quot;],[1141,&quot;User Activity for the Past 30 Days I&quot;,&quot;Easy&quot;,&quot;date filtering&quot;],
+[1154,&quot;Day of the Year&quot;,&quot;Easy&quot;,&quot;date functions&quot;],[1174,&quot;Immediate Food Delivery II&quot;,&quot;Easy&quot;,&quot;dates / percentage&quot;],
+[1193,&quot;Monthly Transactions I&quot;,&quot;Medium&quot;,&quot;date aggregation&quot;],[1321,&quot;Restaurant Growth&quot;,&quot;Medium&quot;,&quot;date / window aggregation&quot;],
+[1355,&quot;Activity Participants&quot;,&quot;Easy&quot;,&quot;GROUP BY&quot;],[1350,&quot;Students With Invalid Departments&quot;,&quot;Easy&quot;,&quot;JOIN&quot;],
+[1934,&quot;Confirmation Rate&quot;,&quot;Medium&quot;,&quot;conditional aggregation&quot;],[1978,&quot;Employees Whose Manager Left the Company&quot;,&quot;Easy&quot;,&quot;JOIN / NULL&quot;],
+[197,&quot;Rising Temperature&quot;,&quot;Easy&quot;,&quot;SELF JOIN / dates&quot;],[176,&quot;Second Highest Salary&quot;,&quot;Medium&quot;,&quot;subquery&quot;],
+[177,&quot;Nth Highest Salary&quot;,&quot;Medium&quot;,&quot;subquery / function&quot;],[184,&quot;Department Highest Salary&quot;,&quot;Medium&quot;,&quot;subquery / ranking&quot;],
+[181,&quot;Employees Earning More Than Their Managers&quot;,&quot;Easy&quot;,&quot;SELF JOIN&quot;],[602,&quot;Friend Requests II: Who Has the Most Friends&quot;,&quot;Medium&quot;,&quot;UNION / aggregation&quot;],
+[574,&quot;Winning Candidate&quot;,&quot;Medium&quot;,&quot;aggregation / subquery&quot;],[608,&quot;Tree Node&quot;,&quot;Medium&quot;,&quot;SELF JOIN / CASE&quot;],
+[585,&quot;Investments in 2016&quot;,&quot;Medium&quot;,&quot;GROUP BY / subquery&quot;],[614,&quot;Second Degree Follower&quot;,&quot;Medium&quot;,&quot;SELF JOIN&quot;],
+[1084,&quot;Sales Analysis III&quot;,&quot;Easy&quot;,&quot;NOT EXISTS / HAVING&quot;],[1285,&quot;Find the Start and End Number of Continuous Ranges&quot;,&quot;Medium&quot;,&quot;gaps &amp; islands&quot;],
+[1204,&quot;Last Person to Fit in the Bus&quot;,&quot;Medium&quot;,&quot;running total&quot;],[1164,&quot;Product Price at a Given Date&quot;,&quot;Medium&quot;,&quot;latest record&quot;],
+[1341,&quot;Movie Rating&quot;,&quot;Medium&quot;,&quot;ranking / aggregation&quot;],[1454,&quot;Active Users&quot;,&quot;Medium&quot;,&quot;consecutive dates&quot;],
+[1532,&quot;The Most Recent Three Orders&quot;,&quot;Medium&quot;,&quot;ROW_NUMBER&quot;],[626,&quot;Exchange Seats&quot;,&quot;Medium&quot;,&quot;CASE&quot;],
+[1098,&quot;Unpopular Books&quot;,&quot;Medium&quot;,&quot;CTE / dates&quot;],[1225,&quot;Report Contiguous Dates&quot;,&quot;Hard&quot;,&quot;gaps &amp; islands&quot;],
+[178,&quot;Rank Scores&quot;,&quot;Medium&quot;,&quot;DENSE_RANK&quot;],[180,&quot;Consecutive Numbers&quot;,&quot;Medium&quot;,&quot;LAG&quot;],
+[185,&quot;Department Top Three Salaries&quot;,&quot;Hard&quot;,&quot;DENSE_RANK&quot;],[1303,&quot;Find the Team Size&quot;,&quot;Easy&quot;,&quot;COUNT OVER&quot;],
+[1097,&quot;Game Play Analysis V&quot;,&quot;Hard&quot;,&quot;first activity / dates&quot;],[1194,&quot;Tournament Winners&quot;,&quot;Medium&quot;,&quot;ranking&quot;],
+[1369,&quot;Get the Second Most Recent Activity&quot;,&quot;Hard&quot;,&quot;ROW_NUMBER&quot;],[262,&quot;Trips and Users&quot;,&quot;Hard&quot;,&quot;complex aggregation&quot;],
+[601,&quot;Human Traffic of Stadium&quot;,&quot;Hard&quot;,&quot;gaps &amp; islands&quot;],[569,&quot;Median Employee Salary&quot;,&quot;Hard&quot;,&quot;window functions&quot;],
+[579,&quot;Find Cumulative Salary of an Employee&quot;,&quot;Hard&quot;,&quot;window SUM&quot;],[615,&quot;Average Salary: Departments VS Company&quot;,&quot;Hard&quot;,&quot;window AVG&quot;],
+[618,&quot;Students Report By Geography&quot;,&quot;Hard&quot;,&quot;pivot / window&quot;],[1907,&quot;Count Salary Categories&quot;,&quot;Easy&quot;,&quot;CASE / aggregation&quot;],
+[1587,&quot;Bank Account Summary II&quot;,&quot;Easy&quot;,&quot;JOIN / SUM&quot;],[1873,&quot;Calculate Special Bonus&quot;,&quot;Easy&quot;,&quot;CASE&quot;],
+[1890,&quot;The Latest Login in 2020&quot;,&quot;Easy&quot;,&quot;MAX / GROUP BY&quot;],[1965,&quot;Employees With Missing Information&quot;,&quot;Easy&quot;,&quot;FULL OUTER JOIN pattern&quot;],
+[1076,&quot;Project Employees II&quot;,&quot;Easy&quot;,&quot;COUNT / aggregation&quot;],[1077,&quot;Project Employees III&quot;,&quot;Medium&quot;,&quot;AVG / GROUP BY&quot;],
+[1080,&quot;Insufficient Borrowers&quot;,&quot;Medium&quot;,&quot;JOIN / aggregation&quot;],[1083,&quot;Sales Analysis III&quot;,&quot;Easy&quot;,&quot;GROUP BY / HAVING&quot;],
+[1113,&quot;Reported Posts&quot;,&quot;Easy&quot;,&quot;GROUP BY / date&quot;],[196,&quot;Delete Duplicate Emails&quot;,&quot;Easy&quot;,&quot;DELETE / SELF JOIN&quot;],
+[511,&quot;Game Play Analysis I&quot;,&quot;Easy&quot;,&quot;MIN / GROUP BY&quot;],[512,&quot;Game Play Analysis II&quot;,&quot;Easy&quot;,&quot;MIN + JOIN&quot;],
+[577,&quot;Employee Bonus&quot;,&quot;Easy&quot;,&quot;LEFT JOIN / NULL&quot;],[603,&quot;Consecutive Available Seats&quot;,&quot;Easy&quot;,&quot;SELF JOIN&quot;],
+[610,&quot;Triangle Judgement&quot;,&quot;Easy&quot;,&quot;CASE&quot;],[619,&quot;Biggest Single Number&quot;,&quot;Easy&quot;,&quot;GROUP BY / HAVING&quot;],
+[627,&quot;Swap Salary&quot;,&quot;Easy&quot;,&quot;UPDATE / CASE&quot;],[1327,&quot;List the Products Ordered in a Period&quot;,&quot;Easy&quot;,&quot;date filtering / GROUP BY&quot;],
+[1511,&quot;Customer Order Frequency&quot;,&quot;Easy&quot;,&quot;date aggregation&quot;],[1821,&quot;Find Customers With Positive Revenue This Year&quot;,&quot;Easy&quot;,&quot;GROUP BY / HAVING&quot;]
+];
+const Q2 = [
+[1757,&quot;Recyclable and Low Fat Products&quot;,&quot;Easy&quot;,&quot;WHERE / AND&quot;],[1795,&quot;Rearrange Products Table&quot;,&quot;Easy&quot;,&quot;UNPIVOT / UNION&quot;],
+[1571,&quot;Warehouse Manager&quot;,&quot;Easy&quot;,&quot;JOIN / SUM / GROUP BY&quot;],[1445,&quot;Apples &amp; Oranges&quot;,&quot;Medium&quot;,&quot;conditional SUM&quot;],
+[2084,&quot;Drop Type 1 Orders for Customers With Type 0 Orders&quot;,&quot;Medium&quot;,&quot;EXISTS / DELETE logic&quot;],
+[1783,&quot;Grand Slam Titles&quot;,&quot;Medium&quot;,&quot;UNION / aggregation&quot;],[1308,&quot;Running Total for Different Genders&quot;,&quot;Medium&quot;,&quot;window running total&quot;],
+[1270,&quot;All People Report to the Given Manager&quot;,&quot;Medium&quot;,&quot;recursive JOIN&quot;],[1699,&quot;Number of Calls Between Two Persons&quot;,&quot;Medium&quot;,&quot;GROUP BY / normalization&quot;],
+[2066,&quot;Account Balance&quot;,&quot;Medium&quot;,&quot;window running total&quot;],[1596,&quot;The Most Frequently Ordered Products for Each Customer&quot;,&quot;Medium&quot;,&quot;RANK / GROUP BY&quot;],
+[1831,&quot;Maximum Transaction Each Day&quot;,&quot;Medium&quot;,&quot;RANK / date grouping&quot;],[1468,&quot;Calculate Salaries&quot;,&quot;Medium&quot;,&quot;window / tax logic&quot;],
+[534,&quot;Game Play Analysis III&quot;,&quot;Medium&quot;,&quot;running total&quot;],[1398,&quot;Customers Who Bought Products A and B but Not C&quot;,&quot;Medium&quot;,&quot;conditional aggregation&quot;],
+[1364,&quot;Number of Trusted Contacts of a Customer&quot;,&quot;Medium&quot;,&quot;JOIN / string matching&quot;],[1709,&quot;Biggest Window Between Visits&quot;,&quot;Medium&quot;,&quot;LEAD/LAG dates&quot;],
+[1715,&quot;Count Apples and Oranges&quot;,&quot;Medium&quot;,&quot;subquery aggregation&quot;],[2041,&quot;Accepted Candidates From the Interviews&quot;,&quot;Medium&quot;,&quot;JOIN / ranking&quot;],
+[1867,&quot;Orders With Maximum Quantity Above Average&quot;,&quot;Medium&quot;,&quot;subquery / AVG&quot;],[1613,&quot;Find the Missing IDs&quot;,&quot;Medium&quot;,&quot;recursive CTE / gaps&quot;],
+[1440,&quot;Evaluate Boolean Expression&quot;,&quot;Medium&quot;,&quot;CASE / JOIN&quot;],[1875,&quot;Group Employees of the Same Salary&quot;,&quot;Medium&quot;,&quot;window / grouping&quot;],
+[1112,&quot;Highest Grade For Each Student&quot;,&quot;Medium&quot;,&quot;ROW_NUMBER&quot;],[2051,&quot;The Category of Each Member in the Store&quot;,&quot;Medium&quot;,&quot;CASE / JOIN&quot;],
+[2020,&quot;Number of Accounts That Did Not Stream&quot;,&quot;Medium&quot;,&quot;LEFT JOIN / anti-join&quot;],[1951,&quot;All the Pairs With the Maximum Number of Common Followers&quot;,&quot;Medium&quot;,&quot;SELF JOIN&quot;],
+[1988,&quot;Find Cutoff Score for Each School&quot;,&quot;Medium&quot;,&quot;JOIN / RANK&quot;],[2112,&quot;The Airport With the Most Traffic&quot;,&quot;Medium&quot;,&quot;UNION / aggregation&quot;],
+[1459,&quot;Rectangles Area&quot;,&quot;Medium&quot;,&quot;SELF JOIN&quot;],[1126,&quot;Active Businesses&quot;,&quot;Medium&quot;,&quot;AVG / HAVING&quot;],
+[1549,&quot;The Most Recent Orders for Each Product&quot;,&quot;Medium&quot;,&quot;RANK / date&quot;],[1264,&quot;Page Recommendations&quot;,&quot;Medium&quot;,&quot;NOT IN / friend graph&quot;],
+[1747,&quot;Leetflex Banned Accounts&quot;,&quot;Medium&quot;,&quot;SELF JOIN / date overlap&quot;],[2175,&quot;The Change in Global Rankings&quot;,&quot;Medium&quot;,&quot;window / RANK diff&quot;],
+[1811,&quot;Find Interview Candidates&quot;,&quot;Medium&quot;,&quot;window / streaks&quot;],[2159,&quot;Order Two Columns Independently&quot;,&quot;Medium&quot;,&quot;ORDER BY / NULL sort&quot;],
+[612,&quot;Shortest Distance in a Plane&quot;,&quot;Medium&quot;,&quot;math / SELF JOIN&quot;],[1949,&quot;Strong Friendship&quot;,&quot;Medium&quot;,&quot;SELF JOIN / HAVING&quot;],
+[1501,&quot;Countries You Can Safely Invest In&quot;,&quot;Medium&quot;,&quot;AVG / JOIN&quot;],[580,&quot;Count Student Number in Departments&quot;,&quot;Medium&quot;,&quot;LEFT JOIN / GROUP BY&quot;],
+[1212,&quot;Team Scores in Football Tournament&quot;,&quot;Medium&quot;,&quot;CASE / SUM&quot;],[1841,&quot;League Statistics&quot;,&quot;Medium&quot;,&quot;UNION / aggregation&quot;],
+[1555,&quot;Bank Account Summary&quot;,&quot;Medium&quot;,&quot;running balance&quot;],[1990,&quot;Count the Number of Experiments&quot;,&quot;Medium&quot;,&quot;CROSS JOIN / GROUP BY&quot;],
+[2142,&quot;The Number of Passengers in Each Bus I&quot;,&quot;Medium&quot;,&quot;window / cumulative&quot;],[1070,&quot;Product Sales Analysis III&quot;,&quot;Medium&quot;,&quot;subquery / MIN&quot;],
+[1843,&quot;Suspicious Bank Accounts&quot;,&quot;Medium&quot;,&quot;window / date ranges&quot;],[1149,&quot;Article Views II&quot;,&quot;Medium&quot;,&quot;SELF JOIN&quot;],
+[2362,&quot;Generate the Invoice&quot;,&quot;Hard&quot;,&quot;greedy / window&quot;]
+];
+const list=document.getElementById('list');
+let filter='all';
+const KEY='sql150-progress';
+let done=JSON.parse(localStorage.getItem(KEY)||'{}');
+function save(){try{localStorage.setItem(KEY,JSON.stringify(done));}catch(e){}}
+function render(){
+  list.innerHTML='';
+  [['Core 100',Q1,1],['+50 Advanced',Q2,101]].forEach(([label,arr,start])=>{
+    const visible=arr.filter((q,i)=>{
+      const idn=start+i;
+      if(filter==='todo') return !done[idn];
+      if(filter!=='all') return q[2]===filter;
+      return true;
+    });
+    if(visible.length===0) return;
+    const h=document.createElement('div');h.className='section-title';h.textContent=label;list.appendChild(h);
+    arr.forEach((q,i)=>{
+      const idn=start+i;
+      const [lc,title,diff,focus]=q;
+      const show = filter==='all' ? true : (filter==='todo' ? !done[idn] : diff===filter);
+      if(!show) return;
+      const row=document.createElement('div');
+      row.className='row'+(done[idn]?' done':'');
+      row.innerHTML=`<span class=&quot;rnum&quot;>${idn}</span>
+        <input type=&quot;checkbox&quot; ${done[idn]?'checked':''} data-id=&quot;${idn}&quot;>
+        <div class=&quot;rbody&quot;>
+          <a class=&quot;title&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot; href=&quot;https://leetcode.com/problems/${slug(title)}/&quot;>${lc}. ${title}</a>
+          <div class=&quot;meta&quot;><span class=&quot;diff ${diff}&quot;>${diff}</span>${focus}</div>
+        </div>`;
+      list.appendChild(row);
+    });
+  });
+  updateBar();
+}
+function slug(t){return t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,'');}
+function updateBar(){
+  const total=Q1.length+Q2.length;
+  const count=Object.values(done).filter(Boolean).length;
+  document.getElementById('pct-label').textContent=`${count} / ${total} solved`;
+  const pct=Math.round(count/total*100);
+  document.getElementById('pct-num').textContent=pct+'%';
+  document.getElementById('bar').style.width=pct+'%';
+}
+list.addEventListener('change',e=>{
+  if(e.target.type==='checkbox'){
+    const id=e.target.dataset.id;
+    done[id]=e.target.checked;
+    save();
+    render();
+  }
+});
+document.querySelectorAll('.controls .btn[data-f]').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('.controls .btn[data-f]').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    filter=b.dataset.f;
+    render();
+  });
+});
+document.getElementById('reset-btn').addEventListener('click',()=>{
+  if(confirm('Clear all progress on this device?')){done={};save();render();}
+});
+render();
+</script>
+
+<div class="hub-footer-bar">Made with ❤️ by <strong>ANIKET KUMAR RAMAN</strong> · <a href="DSA.html">Return to DSA 619 Hub &amp; Leaderboard →</a></div>
+</body>
+</html>
+"></iframe></div><div id="v-prg" class="hide"></div>
+</div><script>
+const TOP=[
+["Data, DBMS and file systems","Basics","A DBMS is interrelated data plus programs to store, retrieve and update it efficiently.","Data is raw facts; information is processed data with context|File systems suffer redundancy, isolation, integrity, atomicity, concurrency and security problems|Those 7 fixes are the advantages of a DBMS","Bank app: DBMS keeps one balance safe for many users."],
+["Three-schema architecture","Architecture","Abstraction in 3 levels so many users see personal views of data stored once.","Physical: how data is stored|Logical: what data and relationships (DBA works here)|View: per-user subset, also a security layer|Physical data independence: storage change does not break apps","Clerk sees accounts; auditor sees transactions."],
+["Data models, DDL and DML","Architecture","A data model describes data, relationships and constraints; DDL defines schema, DML manipulates data.","Models: ER, relational, object-oriented|Schema = design (rarely changes); instance = data now|DML: retrieve, insert, delete, update|ODBC and JDBC send SQL from apps","CREATE TABLE is DDL; SELECT is DML."],
+["DB application tiers and DBA","Architecture","T1, T2 and T3 describe how client, server and DB are split.","T1: everything on one machine|T2: client calls DB server directly|T3: client, app server, DB; best for web, scalable and secure|DBA: schema, storage, authorisation, backups, patches","Browser to API server to DB is T3."],
+["ER model","Design","Entities and relationships drawn as an ER diagram, the blueprint of a DB.","Strong entity has a key; weak entity depends on an owner|Attributes: simple, composite, multivalued, derived|Degree: unary, binary, ternary|Cardinality 1:1, 1:N, M:N; participation partial or total","Loan (strong) and Payment (weak)."],
+["Extended ER","Design","Specialisation, generalisation and aggregation model complex designs.","Specialisation: top-down split with is-a|Generalisation: bottom-up merge of common attributes|Sub-classes inherit attributes and participation|Aggregation treats a relationship as an entity","Car, Jeep, Bus generalise to Vehicle."],
+["Relational model and keys","Relational","Data is stored as tables (relations) of tuples with atomic values.","Degree = columns; cardinality = rows|Super key, candidate key (minimal), primary key (chosen, not NULL), alternate key|Foreign key links to a parent PK; composite key has 2+ attributes|Surrogate key is system-generated","Email and roll_no are CKs; roll_no chosen as PK."],
+["Integrity constraints","Relational","Rules that keep data valid on every insert, update and delete.","Domain, entity (PK not NULL), referential (FK matches PK or NULL)|NOT NULL, UNIQUE, DEFAULT, CHECK, PRIMARY KEY, FOREIGN KEY|ON DELETE CASCADE or SET NULL controls child rows","CHECK (age > 12) rejects age 5."],
+["ER to relational mapping","Design","Rules to turn an ER diagram into tables.","Strong entity: one table|Weak entity: add owner PK as FK, PK = FK + partial key|Composite: flatten; multivalued: new table; derived: skip|Generalisation: table per level, or per sub-class if disjoint and complete","Employee(emp_id) and Dependent(emp_id, name)."],
+["SQL commands","SQL","SQL is a query language, not a database; MySQL is an RDBMS that uses it.","DDL: CREATE, ALTER, DROP, TRUNCATE, RENAME|DQL: SELECT; DML: INSERT, UPDATE, DELETE|DCL: GRANT, REVOKE; TCL: COMMIT, ROLLBACK, SAVEPOINT|VARCHAR is variable length, CHAR fixed","TRUNCATE empties a table; DELETE can filter."],
+["Filtering, GROUP BY and HAVING","SQL","Core SELECT clauses to filter, group and sort.","Logical order: FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY, LIMIT|WHERE filters rows; HAVING filters groups|Aggregates: COUNT, SUM, AVG, MIN, MAX|LIKE: % any length, _ one char; BETWEEN is inclusive","GROUP BY country HAVING COUNT(*) > 50."],
+["Joins and set operations","SQL","Joins combine columns; set operations combine rows.","INNER: matches; LEFT/RIGHT: keep one side; FULL: keep both|CROSS: m x n rows; SELF: table joined to itself|UNION removes duplicates, UNION ALL keeps them|INTERSECT and MINUS need same column count and types","LEFT JOIN + WHERE b.id IS NULL finds unmatched rows."],
+["Subqueries and views","SQL","Nested queries and virtual tables built from queries.","Subquery in WHERE, FROM or SELECT|Correlated subquery re-runs per outer row|Joins are usually faster; subqueries easier to read|View stores no data, just a query","CREATE VIEW Trainer AS SELECT ..."],
+["Functional dependency","Normalisation","X -> Y means X determines Y.","Trivial if Y is a subset of X|Armstrong: reflexive, augmentation, transitivity|Redundancy causes insertion, deletion and update anomalies","emp_id -> name."],
+["Normal forms","Normalisation","Stepwise table design that removes redundancy.","1NF: atomic cells|2NF: 1NF and no partial dependency|3NF: 2NF and no transitive dependency|BCNF: every determinant is a super key","(emp_id, dept_id, dept_name): dept_id -> dept_name breaks 3NF."],
+["Transactions and ACID","Transactions","A transaction is a logical unit of work: all or nothing.","Atomicity, Consistency, Isolation, Durability|States: active, partially committed, committed, failed, aborted, terminated|No rollback after commit","Transfer: debit and credit succeed together."],
+["Recovery: shadow copy and logs","Transactions","How the DBMS delivers atomicity and durability.","Shadow copy: new copy plus db-pointer flip; inefficient|Logs are written to stable storage before data|Deferred: write at commit (redo only)|Immediate: write early, undo using old values","Crash before commit: old value restores the row."],
+["Concurrency and isolation","Transactions","Controls how parallel transactions see each other.","Anomalies: dirty, non-repeatable, phantom read, lost update|Read Uncommitted, Read Committed, Repeatable Read, Serializable|Locks can deadlock; DB picks a victim and rolls back","Serializable prevents phantoms but is slowest."],
+["Indexing","Indexing","A sorted lookup structure that cuts disk reads.","Search key + data pointer|Clustering: file sorted on key; dense = entry per key, sparse = per block|Secondary: unsorted file, dense|Faster reads, slower writes, extra space","Index on email speeds WHERE email = ?."],
+["NoSQL","NoSQL","Non-tabular databases with flexible schema and horizontal scaling.","Types: key-value (Redis), document (MongoDB), wide-column (Cassandra), graph (Neo4j)|Pros: flexible schema, scale-out, fast reads without joins|Cons: duplication, costly updates, weaker ACID (MongoDB supports it)","Shopping cart in Redis."],
+["CAP theorem","Distributed","A distributed system can guarantee only 2 of Consistency, Availability, Partition tolerance.","Partitions happen, so the real choice is C vs A|CP: MongoDB (banks)|AP: Cassandra, DynamoDB (feeds)","Bank rejects requests rather than show a stale balance."],
+["Clustering, partitioning, sharding","Distributed","Ways to spread data and load over servers.","Clustering: replicas of the same data for availability|Vertical partition = columns; horizontal = rows|Sharding = horizontal partitioning plus a routing layer|Cons: re-sharding, scatter-gather queries","Users 1-1M on shard A, next 1M on shard B."],
+["Database scaling patterns","Distributed","Step-by-step growth path for a busy database.","1 query tuning, caching, connection pool|2 vertical scale-up (cost climbs fast)|3 CQRS: primary writes, replicas read|4 multi-primary, 5 split by functionality|6 sharding, 7 data-centre wise partition","Cab app: 10 to 300 bookings per minute."]
+];
+const INT=[
+["What is a DBMS and why use it?","Software to store, retrieve, update data|Fixes redundancy, isolation, integrity, atomicity, concurrency and security issues of files|Gives abstraction and shared access","Bank data shared by ATM and app.","A DBMS also gives concurrency control and crash recovery, which a plain file store does not.","How does a DBMS differ from a file system day to day? -- It adds shared, concurrent, crash-safe access with one consistent view of the data."],
+["Explain the three-schema architecture","Physical, logical, view levels|Users see a personal view; data stored once|Gives physical data independence","Change storage without changing apps.","Physical data independence means storage changes (like adding an index) don't force app rewrites; the logical schema is the contract apps rely on.","What breaks if you change the physical schema? -- Ideally nothing at the app layer, only performance changes."],
+["Schema vs instance?","Schema: design, rarely changes|Instance: data at a moment|Like variable declaration vs its value","Table structure vs current rows.","A schema is defined once by the DBA; an instance changes every time a row is inserted, updated or deleted.","Can schema change without downtime? -- Often yes, many DBs support online ALTER, but it can lock or rewrite the table depending on the change."],
+["DDL vs DML vs DCL vs TCL?","DDL defines schema; DML changes data|DCL: GRANT, REVOKE|TCL: COMMIT, ROLLBACK, SAVEPOINT","CREATE vs INSERT vs GRANT vs COMMIT.","DDL changes structure and auto-commits in most RDBMS, so it can't usually be rolled back like DML inside a transaction.","Is CREATE TABLE transactional? -- Not in MySQL by default; PostgreSQL supports transactional DDL."],
+["Strong vs weak entity?","Strong has its own key|Weak needs owner, key = owner PK + partial key|Weak has total participation","Loan and Payment.","A weak entity's rows become meaningless if the owner row is deleted, which is why it needs total participation and a composite key.","Can a weak entity exist without any owner momentarily? -- No, referential and participation constraints forbid it."],
+["Specialisation vs generalisation?","Specialisation: top-down split|Generalisation: bottom-up merge|Both use is-a and inheritance","Person to Student, Employee.","Specialisation and generalisation both use attribute inheritance, so a subclass automatically gets its superclass's columns when mapped to tables.","When would you avoid generalisation? -- When the sub-types share almost nothing, forcing many NULL columns in one table."],
+["Super, candidate, primary, alternate key?","Super: any unique set|Candidate: minimal super key|Primary: chosen CK, no NULL; alternate: the rest","email and roll_no are CKs.","Choosing the primary key from several candidate keys is a design decision, usually the shortest, most stable and least likely to change.","Why not use email as PK if it's unique? -- Because users change email; a surrogate key avoids cascading FK updates."],
+["Primary key vs unique key?","PK: unique, not NULL, one per table|UNIQUE: NULL allowed, many per table|Both can be referenced by FKs","One PK, several UNIQUE columns.","UNIQUE columns can hold multiple NULLs in most databases since NULL is never considered equal to NULL.","Can two rows both have NULL in a UNIQUE column? -- Yes in MySQL and PostgreSQL."],
+["What is a foreign key?","Column referencing a parent PK|Value must match or be NULL|CASCADE or SET NULL handles deletes","orders.cust_id to customer.id.","A table can have several foreign keys, each pointing to a different parent table, and an FK column can itself be part of that table's own primary key.","What happens on an FK violation? -- The DB rejects the insert or update unless ON DELETE/UPDATE rules handle it."],
+["DELETE vs TRUNCATE vs DROP?","DELETE: rows, WHERE allowed, rollback-able|TRUNCATE: all rows, keeps table|DROP: removes the table itself","Reset a staging table with TRUNCATE.","TRUNCATE resets auto-increment and is usually not row-loggable, so it's much faster than DELETE on huge tables but can't be filtered with WHERE.","Can TRUNCATE be rolled back? -- In PostgreSQL yes inside a transaction; in MySQL/InnoDB effectively no."],
+["WHERE vs HAVING?","WHERE filters rows before grouping|HAVING filters groups after|HAVING needs GROUP BY or aggregates","HAVING COUNT(*) > 5.","Because WHERE runs before grouping, it can't reference an aggregate; HAVING runs after and can.","Can you use HAVING without GROUP BY? -- Yes, it then treats the whole table as one group."],
+["Types of joins?","INNER, LEFT, RIGHT, FULL|CROSS gives m x n rows|SELF joins a table to itself","Employees with their manager.","A LEFT JOIN followed by WHERE right.col IS NULL is the classic way to find unmatched rows, an anti-join.","How is FULL OUTER JOIN done in MySQL, which lacks it? -- LEFT JOIN UNION RIGHT JOIN."],
+["UNION vs UNION ALL?","UNION removes duplicates|UNION ALL keeps them, faster|Same column count and types","Merge two logs with UNION ALL.","UNION ALL is cheaper because it skips the duplicate-removal step that UNION requires.","When would you prefer UNION over UNION ALL? -- When you specifically need distinct combined rows."],
+["Subquery vs join?","Subquery nested, easier to read|Join often faster|Correlated subquery runs per row","Use JOIN on big tables.","Correlated subqueries re-run per outer row and can be slow; the optimizer sometimes rewrites them into joins automatically.","How do you spot a correlated subquery? -- It references a column from the outer query inside its own WHERE clause."],
+["What is a view?","Virtual table from a query|Stores no data|Hides columns for security","View without salary column.","A view can also restrict which rows are visible, not just columns, useful for row-level security.","Can you write through a view? -- Only if it's simple enough, with no joins or aggregates."],
+["What is normalisation?","Removing redundancy by splitting tables|Avoids insert, delete, update anomalies|Steps: 1NF, 2NF, 3NF, BCNF","Split dept_name into a Department table.","Over-normalising can hurt read performance since every query needs more joins; real systems sometimes denormalise on purpose.","When would you denormalise on purpose? -- In a reporting table where join cost outweighs redundancy risk."],
+["Explain 1NF, 2NF, 3NF, BCNF","1NF atomic values|2NF no partial dependency|3NF no transitive; BCNF determinant is a super key","Order(order_id, item_id, item_name) breaks 2NF.","BCNF is stricter than 3NF: 3NF allows a non-prime attribute to determine another non-prime attribute if the determinant is part of a candidate key, BCNF does not.","Give a table in 3NF but not BCNF. -- (student, course, instructor) where instructor determines course, and instructor is not a candidate key alone."],
+["What are ACID properties?","Atomicity: all or none|Consistency: constraints hold|Isolation and Durability: no interference, survives crash","Transfer money safely.","Consistency in ACID is enforced jointly by DB constraints and app logic, not the DB alone.","Is a transaction that breaks a business rule but not a DB constraint still consistent? -- No, the C in ACID includes app-enforced invariants too."],
+["Isolation levels and anomalies?","Read Uncommitted allows dirty reads|Read Committed blocks dirty|Repeatable Read blocks non-repeatable; Serializable blocks phantoms","Higher level, lower concurrency.","Serializable behaves as if transactions ran one after another, at the cost of throughput.","Which anomaly does Repeatable Read still allow that Serializable blocks? -- Phantom reads."],
+["What is a deadlock?","Transactions wait for each other's locks|DB detects and aborts a victim|Avoid with consistent lock order and short transactions","T1 locks A wants B; T2 locks B wants A.","Deadlocks are avoided in practice by acquiring locks in the same order across transactions and keeping transactions short.","What does a DB do when it detects a deadlock? -- It picks a victim transaction, rolls it back, and lets the other proceed."],
+["How do logs give atomicity?","Log written before data|Deferred: apply at commit|Immediate: undo with old value, redo with new","Crash recovery replays commit logs.","Write-ahead logging writes the log entry before the data page, so a crash still leaves enough log to recover to a consistent state.","Why log before writing data, not after? -- So a crash mid-write can still redo or undo from the log."],
+["What is an index and its cost?","Sorted structure for fast lookup|Speeds SELECT and WHERE|Slows writes and uses space","Index the columns you filter on.","An index trades write speed and storage for read speed, since every write must also update each index on that table.","How many indexes is too many? -- No fixed number; the cost is per index on every write, so index only columns you filter, sort or join on."],
+["Clustered vs non-clustered index?","Clustered: data sorted by key, one per table|Non-clustered: separate dense index|Many allowed","PK is usually clustered.","A table can have only one clustered index because it defines physical row order, but many non-clustered indexes.","Is the primary key always the clustered index? -- By default in many RDBMS yes, but it can be changed."],
+["SQL vs NoSQL?","SQL: fixed schema, joins, ACID, scale-up|NoSQL: flexible, scale-out, no joins|Pick by data shape and scale","Ledger in SQL, cache in Redis.","Document databases like MongoDB do support ACID transactions now, so 'NoSQL means no ACID' is outdated.","When would you pick NoSQL over SQL for a new project? -- When the schema is unstable or scale-out is a hard requirement."],
+["Explain the CAP theorem","Consistency, Availability, Partition tolerance: pick 2|Partitions are unavoidable, so C or A|CP: MongoDB; AP: Cassandra","Feeds choose AP.","CAP only applies during an actual network partition; most of the time a distributed DB gives both C and A.","Is a single-node database subject to CAP? -- Not meaningfully, since there's no partition possible with one node."],
+["Replication vs sharding?","Replication copies same data for availability and reads|Sharding splits data for write scale|Often combined","Each shard has replicas.","Replication copies data for availability and read scale; sharding splits data for write scale. Production systems usually combine both.","What's the downside of sharding? -- Cross-shard joins and transactions become hard, and re-sharding is complex."],
+["What is CQRS or master-slave?","Writes go to the primary, reads to replicas|Replication lag can show stale reads|Scales read-heavy apps","Product catalogue reads.","Replication lag means a read right after a write might not yet be on a replica, so 'read-your-writes' needs extra handling.","How would you fix a user not seeing their own just-created post? -- Route that read to the primary for a short window."],
+["Vertical vs horizontal scaling?","Vertical: bigger machine, cost climbs|Horizontal: more machines|Horizontal needs sharding or replicas","Scale up first, then out.","Vertical scaling has a hard ceiling and a single point of failure; horizontal scaling has more headroom but adds distributed-systems complexity.","What's usually the first scaling step in practice? -- Query and index optimisation plus caching, before any architecture change."],
+["Find the second highest salary","Subquery: MAX(salary) below MAX|Or DENSE_RANK() = 2|LIMIT 1 OFFSET 1 on DISTINCT","Return NULL if none.","Window functions like DENSE_RANK() avoid the classic subquery's off-by-one issues with ties and NULLs.","How do you get the Nth highest salary generically? -- DENSE_RANK() = N, or LIMIT 1 OFFSET N-1 on DISTINCT salaries."],
+["Find duplicate rows","GROUP BY the columns|HAVING COUNT(*) > 1|Delete keeping MIN(id)","Duplicate emails.","The same GROUP BY / HAVING pattern also finds duplicate combinations of several columns, not just one.","How do you delete duplicates, keeping the earliest row? -- DELETE rows whose id is not the MIN(id) for that group."]
+];
+const CARDS=TOP.map((t,i)=>({id:'t'+i,q:'Define: '+t[0],a:t[2]+' '+t[3].split('|').join('. ')+'.'})).concat(INT.map((x,i)=>({id:'i'+i,q:x[0],a:x[1].split('|').join('. ')+'. Example: '+x[2]+'.'})));
+let PLANDAYS=null;
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let S={done:{},star:{},tests:{},sec:{},wrong:{},cards:{},plan:{}};try{S=Object.assign(S,JSON.parse(localStorage.getItem('dbms-guide')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('dbms-guide',JSON.stringify(S))}catch(e){}};
+const Q=[];let sd=2026;const R=()=>(sd=(sd*1664525+1013904223)>>>0)/4294967296,ri=(a,b)=>a+Math.floor(R()*(b-a+1)),sh=a=>a.map(x=>[R(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]),seen=new Set();
+const add=(s,q,ans,wr,e,d=1,x)=>{ans=String(ans);const key=q+(x?JSON.stringify(x):'');if(seen.has(key))return;const w=[...new Set(wr.map(String))].filter(y=>y!==ans).slice(0,3);if(w.length<3)return;seen.add(key);const o=sh([ans,...w]);Q.push({s,q,o,a:o.indexOf(ans),e,d,...x})};
+const T=x=>x.split(';').map(y=>y.split('|'));
+const F=(s,rows)=>rows.forEach(([k,v])=>{const e=k+': '+v+'.';add(s,'What best describes "'+k+'"?',v,sh(rows.map(r=>r[1])),e);add(s,'Which term fits: '+v+'?',k,sh(rows.map(r=>r[0])),e)});
+const G=(s,t,rows,pool)=>rows.forEach(([k,v])=>add(s,t.replace('#',k),v,sh(pool),k+' is '+v+'.'));
+const KY=T('Super key|Any set of attributes that uniquely identifies a row;Candidate key|Minimal super key;Primary key|Chosen candidate key, never NULL;Alternate key|Candidate key not chosen as primary;Foreign key|References a primary key of another table;Composite key|Key made of two or more attributes;Surrogate key|System-generated synthetic key');
+const NF=T('1NF|Atomic values, no multivalued attributes;2NF|No partial dependency on the key;3NF|No transitive dependency;BCNF|Every determinant is a super key');
+const AC=T('Atomicity|All operations happen or none do;Consistency|Constraints hold before and after;Isolation|Concurrent transactions do not interfere;Durability|Committed changes survive crashes');
+const AN=T('Dirty read|Reading uncommitted data;Non-repeatable read|Same row changes between two reads;Phantom read|New rows appear in a repeated range query;Lost update|Two writes overwrite each other');
+const IL=T('Read Uncommitted|Prevents nothing;Read Committed|Prevents dirty reads;Repeatable Read|Prevents dirty and non-repeatable reads;Serializable|Prevents phantoms too');
+const JN=T('INNER JOIN|Only matching rows;LEFT JOIN|All left rows plus matches;RIGHT JOIN|All right rows plus matches;FULL JOIN|All rows from both sides;CROSS JOIN|Cartesian product;SELF JOIN|Table joined with itself');
+const CT=T('NOT NULL|Value cannot be empty;UNIQUE|No duplicates, NULL allowed;CHECK|Validates a condition;DEFAULT|Value used when none is given;PRIMARY KEY|Unique and not null;FOREIGN KEY|Preserves referential integrity');
+const CL=T('WHERE|Filters rows before grouping;HAVING|Filters groups after GROUP BY;GROUP BY|Collects rows into groups;ORDER BY|Sorts the result;DISTINCT|Removes duplicate rows;UNION|Combines results without duplicates;UNION ALL|Combines results keeping duplicates;LIKE|Pattern matching;BETWEEN|Inclusive range;IN|Matches any value in a list');
+const SC=T('Sharding|Horizontal partitioning across servers;Replication|Copies data to several nodes;Vertical partitioning|Splits a table by columns;Vertical scaling|A bigger single machine;Horizontal scaling|More machines;CQRS|Separate read and write paths');
+const IX=T('Dense index|Entry for every search key;Sparse index|Entry for some keys only;Clustering index|Data file sorted on the search key;Secondary index|Data file unsorted, dense entries;Multi-level index|An index built on an index');
+const ST=T('Active|Reads and writes executing;Partially committed|Last statement done, not yet permanent;Committed|Changes are permanent;Failed|Execution cannot continue;Aborted|Rolled back to the old state;Terminated|Committed or aborted');
+const ER=T('Weak entity|Needs an owner and has a partial key;Derived attribute|Computed from others such as age;Multivalued attribute|Several values such as phone numbers;Composite attribute|Divisible such as address;Specialisation|Top-down split of an entity set;Generalisation|Bottom-up merge into a superclass;Aggregation|Treats a relationship as an entity');
+const AR=T('Physical level|How data is stored;Logical level|What data and relationships exist;View level|Per-user subset of data;T1 architecture|Client, server and DB on one machine;T2 architecture|Client talks directly to the DB server;T3 architecture|Client, app server and DB');
+F('Keys & Relational',KY);F('Normalisation',NF);F('Transactions',AC);F('Transactions',AN);F('Transactions',IL);F('Transactions',ST);F('SQL',JN);F('SQL',CT);F('SQL',CL);F('Indexing & Scaling',SC);F('Indexing & Scaling',IX);F('ER & Architecture',ER);F('ER & Architecture',AR);
+G('SQL','Which SQL category is #?',T('CREATE|DDL;ALTER|DDL;DROP|DDL;TRUNCATE|DDL;SELECT|DQL;INSERT|DML;UPDATE|DML;DELETE|DML;GRANT|DCL;REVOKE|DCL;COMMIT|TCL;ROLLBACK|TCL;SAVEPOINT|TCL'),['DDL','DML','DQL','DCL','TCL']);
+G('Indexing & Scaling','Which NoSQL type is #?',T('Redis|Key-value;DynamoDB|Key-value;MongoDB|Document;CouchDB|Document;Cassandra|Wide-column;Neo4j|Graph'),['Key-value','Document','Wide-column','Graph']);
+G('Indexing & Scaling','In CAP, # is usually:',T('MongoDB|CP;Cassandra|AP;DynamoDB|AP'),['CP','AP','CA','None']);
+const SCN=[["Departments with more than 5 employees need which clause?","HAVING","WHERE|ORDER BY|DISTINCT","HAVING filters groups after GROUP BY."],["LEFT JOIN A to B, then WHERE B.id IS NULL returns:","Rows of A with no match in B","Rows of B with no match|Only matching rows|All rows of both","Anti-join pattern."],["Safe way to get the second highest salary:","MAX(salary) below the overall MAX","SUM(salary)|COUNT(salary)|ORDER BY salary DESC only","Subquery or DENSE_RANK works."],["Two transactions each hold a lock the other needs:","Deadlock","Phantom read|Dirty read|Lost update","Circular wait."],["A transfer debits A, crashes before crediting B. Which property undoes the debit?","Atomicity","Durability|Isolation|Consistency","All or nothing."],["Table (student_id, course_id, course_name), key (student_id, course_id). Violated form:","2NF","1NF|3NF|None","course_name depends on part of the key."],["emp_id -> dept_id and dept_id -> dept_name in one table violates:","3NF","1NF|2NF|BCNF only","Transitive dependency."],["Column must be unique but may be NULL:","UNIQUE","PRIMARY KEY|CHECK|DEFAULT","PK forbids NULL."],["Deleting a customer must delete their orders:","ON DELETE CASCADE","ON DELETE SET NULL|CHECK|DEFAULT","Cascade propagates deletes."],["WHERE email = ? is slow on 10M rows. Best fix:","Index on email","Add more columns|Use SELECT *|Drop the PK","Index avoids a full scan."],["Read-heavy app tolerating slight lag:","Read replicas","More indexes on every column|Bigger primary only|Delete old data","Replicas serve reads."],["Data and writes outgrow one primary:","Sharding","Another view|Bigger cache only|CHECK constraint","Horizontal partitioning scales writes."],["During a partition a bank must refuse rather than show a stale balance:","CP","AP|CA|None","Consistency over availability."],["A social feed must always respond even if slightly stale:","AP","CP|CA|None","Availability over consistency."],["Session or cart lookup by key in constant time:","Key-value store","Graph database|Hierarchical DB|Data warehouse","Redis-style."],["Highest paid employee per department, ties kept:","RANK() OVER (PARTITION BY dept)","COUNT(*) only|LIMIT 1|UNION","Window function per group."],["COUNT(*) differs from COUNT(col) because:","COUNT(col) skips NULLs","COUNT(*) skips NULLs|They never differ|COUNT(col) counts duplicates twice","NULLs are ignored."],["Same range query returns a new row on re-run in one transaction:","Phantom read","Dirty read|Lost update|Deadlock","New rows appear."],["NULL = NULL in SQL evaluates to:","UNKNOWN","TRUE|FALSE|0","Use IS NULL."],["Find duplicate emails:","GROUP BY email HAVING COUNT(*) > 1","WHERE COUNT(*) > 1|ORDER BY email|DISTINCT email","Group then filter."],["Running total by day:","SUM(x) OVER (ORDER BY day)","GROUP BY day only|COUNT(*)|DISTINCT","Window aggregate."],["A table has two primary keys. Is that allowed?","No, only one PK (it may be composite)","Yes, any number|Only in MySQL|Only with UNIQUE","One PK per table."]];
+SCN.forEach(x=>add('Scenarios',x[0],x[1],x[2].split('|'),x[3],3));
+const tbl=(n,h,r)=>({n,h,r}),pick=a=>a[ri(0,a.length-1)],DP=['A','B','C'],sm=a=>a.reduce((x,y)=>x+y,0),J=a=>a.length?a.join(', '):'(no rows)';
+const emp=(n,nl)=>Array.from({length:n},(_,i)=>[i+1,pick(DP),nl&&R()<.3?null:ri(1,8)*10]),E=r=>tbl('emp',['id','dept','sal'],r);
+const grp=(r,f)=>{const m={};r.forEach(x=>{(m[x[1]]=m[x[1]]||[]).push(x)});return Object.keys(m).sort().map(d=>[d,f(m[d])])};
+const ids=(r,desc,l,o)=>J(r.slice().sort((a,b)=>(desc?b[2]-a[2]:a[2]-b[2])||a[0]-b[0]).slice(o,o+l).map(x=>x[0]));
+const CODE=[
+()=>{const r=emp(7),k=ri(1,3),f=h=>J(grp(r,g=>g.length).filter(x=>x[1]>h).map(x=>x[0]+'='+x[1]));return['SQL Output','What does this query return?',`SELECT dept, COUNT(*) FROM emp\nGROUP BY dept HAVING COUNT(*) > ${k};`,f(k),[f(k-1),f(k+1),J(grp(r,g=>g.length).map(x=>x[0]+'='+x[1]))],'HAVING filters the groups after counting.',2,[E(r)]]},
+()=>{const r=emp(6,1),v=r.map(x=>x[2]).filter(x=>x!==null),f=x=>+x.toFixed(1);if(!v.length||v.length==6)return null;return R()<.5?['SQL Output','What does this return?','SELECT COUNT(sal) FROM emp;',v.length,[6,6-v.length,v.length+1],'COUNT(column) skips NULLs.',2,[E(r)]]:['SQL Output','What does AVG return?','SELECT AVG(sal) FROM emp;',f(sm(v)/v.length),[f(sm(v)/6),sm(v),f(sm(v)/(v.length+1))],'AVG ignores NULL rows: sum / non-null count.',3,[E(r)]]},
+()=>{const n=ri(3,5),b=Array.from({length:ri(3,6)},()=>ri(1,n+1)),m=x=>b.filter(y=>y===x).length,L=Array.from({length:n},(_,i)=>Math.max(1,m(i+1))).reduce((x,y)=>x+y,0),I=b.filter(y=>y<=n).length,lf=R()<.5;return['SQL Output','How many rows does this return?',`SELECT * FROM A\n${lf?'LEFT':'INNER'} JOIN B ON A.id = B.a_id;`,lf?L:I,lf?[I,n*b.length,n]:[L,n*b.length,b.length],lf?'LEFT JOIN keeps unmatched A rows once and every match.':'INNER JOIN keeps only matching pairs.',2,[tbl('A',['id'],Array.from({length:n},(_,i)=>[i+1])),tbl('B',['a_id'],b.map(x=>[x]))]]},
+()=>{const r=emp(6),s=[...new Set(r.map(x=>x[2]))].sort((a,b)=>b-a);if(s.length<2)return null;const d=r.map(x=>x[2]).sort((a,b)=>b-a);return['SQL Output','What does this return?','SELECT MAX(sal) FROM emp\nWHERE sal < (SELECT MAX(sal) FROM emp);',s[1],[d[1],s[0],s[s.length-1]],'It returns the second highest distinct salary.',3,[E(r)]]},
+()=>{const r=emp(6),x=pick(r),gt=r.filter(y=>y[2]>x[2]),rk=1+gt.length,dn=1+new Set(gt.map(y=>y[2])).size,o=r.slice().sort((a,b)=>b[2]-a[2]||a[0]-b[0]).findIndex(y=>y[0]===x[0])+1;return['SQL Output',`What is r for id ${x[0]}?`,'SELECT id, RANK() OVER (ORDER BY sal DESC) AS r\nFROM emp;',rk,[dn,o,rk+1,rk-1],'RANK gives ties the same number and leaves gaps.',3,[E(r)]]},
+()=>{const n=ri(3,6),b=Array.from({length:ri(2,4)},()=>ri(1,n)),nu=R()<.5;if(nu)b.push(null);const nv=Array.from({length:n},(_,i)=>i+1).filter(i=>!b.includes(i)).length;return['SQL Output','What does this return?','SELECT COUNT(*) FROM A\nWHERE id NOT IN (SELECT a_id FROM B);',nu?0:nv,nu?[nv,n,1]:[nv+1,n,nv-1],'If the subquery contains NULL, NOT IN returns no rows.',3,[tbl('A',['id'],Array.from({length:n},(_,i)=>[i+1])),tbl('B',['a_id'],b.map(x=>[x]))]]},
+()=>{const r=emp(6),d=new Set(r.map(x=>x[1])).size;return['SQL Output','What does this return?','SELECT COUNT(DISTINCT dept) FROM emp;',d,[6,d+1,d-1],'It counts unique dept values.',2,[E(r)]]},
+()=>{const r=emp(6),o=ri(1,2),l=ri(2,3);return['SQL Output','Which ids does this return, in order?',`SELECT id FROM emp\nORDER BY sal DESC, id\nLIMIT ${l} OFFSET ${o};`,ids(r,1,l,o),[ids(r,1,l,0),ids(r,0,l,o),ids(r,1,l+1,o)],'Sort first, skip OFFSET rows, then take LIMIT rows.',2,[E(r)]]},
+()=>{const a=Array.from({length:4},()=>ri(1,6)),b=Array.from({length:4},()=>ri(1,6)),u=new Set([...a,...b]).size,it=new Set(a.filter(x=>b.includes(x))).size,all=R()<.5;return['SQL Output','How many rows does this return?',`SELECT v FROM X\n${all?'UNION ALL':'UNION'}\nSELECT v FROM Y;`,all?8:u,all?[u,it,7]:[8,it,new Set(a).size],all?'UNION ALL keeps every row.':'UNION removes duplicates.',2,[tbl('X',['v'],a.map(x=>[x])),tbl('Y',['v'],b.map(x=>[x]))]]},
+()=>{const r=[[1,null,ri(4,9)*10]];for(let i=2;i<=6;i++)r.push([i,ri(1,i-1),ri(2,9)*10]);const s=r.find(x=>x[0]===1)[2],c=r.filter(x=>x[1]&&x[2]>r[x[1]-1][2]).length,m=r.filter(x=>x[1]).length;return['SQL Output','What does this return?','SELECT COUNT(*) FROM emp e\nJOIN emp m ON e.mgr = m.id\nWHERE e.sal > m.sal;',c,[m,6,m-c],'Self join pairs each employee with their manager row.',3,[tbl('emp',['id','mgr','sal'],r)]]},
+()=>{const r=emp(7),k=ri(6,14)*10,f=(fn,c)=>J(grp(r,fn).filter(x=>x[1]>c).map(x=>x[0]));return['SQL Output','What does this return?',`SELECT dept FROM emp\nGROUP BY dept HAVING SUM(sal) > ${k};`,f(g=>sm(g.map(x=>x[2])),k),[f(g=>sm(g.map(x=>x[2]))/g.length,k),f(g=>Math.max(...g.map(x=>x[2])),k),f(g=>sm(g.map(x=>x[2])),k+30)],'SUM is computed per dept, then compared with the limit.',2,[E(r)]]}];
+let k=0,g=0;while(Q.length<500&&g++<40000){const c=CODE[k++%CODE.length]();if(c)add(c[0],c[1],c[3],c[4],c[5],c[6],{sql:c[2],tb:c[7]})}
+const TN=[["Foundations","Easy",["ER & Architecture","Keys & Relational"]],["SQL Basics","Easy",["SQL"]],["Normalisation","Medium",["Normalisation"]],["Transactions & ACID","Medium",["Transactions"]],["Indexing & Storage","Medium",["Indexing & Scaling"]],["SQL Code Lab I","Medium",["SQL Output"]],["SQL Code Lab II","Hard",["SQL Output"]],["Interview Scenarios","Hard",["Scenarios"]],["Full Mock A","Hard",null],["Full Mock B","Hard",null]];
+const TESTS=[],used=new Set();TN.forEach(([nm,lv,secs])=>{const tg={Easy:1,Medium:2,Hard:3}[lv],sel=f=>sh(Q.map((q,i)=>i).filter(i=>!used.has(i)&&f(Q[i]))).sort((x,y)=>Math.abs(Q[x].d-tg)-Math.abs(Q[y].d-tg));let L=sel(q=>!secs||secs.includes(q.s)).slice(0,50);L.forEach(i=>used.add(i));if(L.length<50){const f=sel(()=>true).slice(0,50-L.length);f.forEach(i=>used.add(i));L=L.concat(f)}TESTS.push(sh(L))});
+const VIEWS=[['rev','Revise'],['notes','Full Notes (PDF)'],['int','Interview Q&A'],['fl','Flashcards'],['pl','Study plan'],['tst','Mock tests'],['cs','Cheat sheet'],['sb','SQL sandbox'],['sql','SQL 150'],['prg','Progress']];
+$('tabs').innerHTML=VIEWS.map(v=>`<button class="tab" id="t-${v[0]}" onclick="show('${v[0]}')">${v[1]}</button>`).join('');
+function show(x){VIEWS.forEach(v=>{$('v-'+v[0]).classList.toggle('hide',v[0]!==x);$('t-'+v[0]).classList.toggle('on',v[0]===x)});document.querySelector('.w')?.classList.toggle('pn-wide',x==='notes');if(x==='tst'&&!cur)renderTests();if(x==='prg')renderProg();if(x==='fl'&&!fc)renderFlash();if(x==='pl')renderPlan();if(x==='sb'&&!$('sbq'))renderSB();if(x==='notes'&&!window._dbmsNotesMounted){window._dbmsNotesMounted=1;window.mountPdfNotes&&window.mountPdfNotes('v-notes',window.DBMS_PDF_NOTES,'dbms-pdf-notes-done-v1')}}
+function theme(){const r=document.documentElement,d=getComputedStyle(r).getPropertyValue('--bg').trim()==='#0f1115';r.dataset.theme=d?'light':'dark'}
+const vis=q=>(q.tb&&q.tb.length)||q.sql?`<div style="overflow-x:auto">${(q.tb||[]).map(x=>`<div class="tbw"><b>${esc(x.n)}</b><table><tr>${x.h.map(h=>`<th>${h}</th>`).join('')}</tr>${x.r.map(r=>`<tr>${r.map(c=>`<td>${c===null?'NULL':c}</td>`).join('')}</tr>`).join('')}</table></div>`).join('')}${q.sql?`<pre>${esc(q.sql)}</pre>`:''}</div>`:'';
+const retryCard=()=>{const n=Object.keys(S.wrong).length;return `<div class="card"><div class="row"><div><b>Retry my mistakes</b> <span class="chip">${n} saved</span><div class="sub">A fresh test from questions you got wrong or skipped (up to 50).</div></div>${n?`<div>Minutes <input type="number" id="mr" min="1" max="180" value="${Math.min(n,50)}"> <button class="btn pri" onclick="startTest(-1)">Start</button></div>`:'<span class="sub">None yet</span>'}</div></div>`};
+const bar=p=>`<div class="bar"><i style="width:${p}%"></i></div>`;
+function renderRev(f){if(!$('rl'))$('v-rev').innerHTML=`<div id="rh"></div><input type="search" placeholder="Search topics" oninput="renderRev(this.value)"><div id="rl"></div>`;revH();f=(f||'').toLowerCase();$('rl').innerHTML=TOP.map((t,i)=>({t,i})).filter(x=>!f||x.t.join(' ').toLowerCase().includes(f)).map(({t,i})=>`<details><summary><input type="checkbox" ${S.done[i]?'checked':''} onclick="event.stopPropagation();tog(${i})"> ${esc(t[0])} <span class="chip">${t[1]}</span></summary><div class="body"><b>Definition</b><p style="margin:2px 0 8px">${esc(t[2])}</p><b>Explanation</b><ul>${t[3].split('|').map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="ex"><b>Example:</b> ${esc(t[4])}</div></div></details>`).join('')}
+function revH(){const d=Object.keys(S.done).length;$('rh').innerHTML=`<b>${d} of ${TOP.length} topics revised</b>${bar(d/TOP.length*100)}`}
+function tog(i){S.done[i]?delete S.done[i]:S.done[i]=1;save();revH()}
+function renderInt(f){if(!$('il'))$('v-int').innerHTML=`<div class="row"><span class="sub">The 30 most-asked questions. Tick one to revise later.</span><b id="ih"></b></div><input type="search" placeholder="Search questions" oninput="renderInt(this.value)"><div id="il"></div>`;$('ih').textContent=Object.keys(S.star).length+' marked';f=(f||'').toLowerCase();$('il').innerHTML=INT.map((x,i)=>({x,i})).filter(o=>!f||o.x.slice(0,3).join(' ').toLowerCase().includes(f)).map(({x,i})=>`<details><summary><input type="checkbox" ${S.star[i]?'checked':''} onclick="event.stopPropagation();star(${i})"> ${i+1}. ${esc(x[0])}</summary><div class="body"><b>30-second answer</b><ul>${x[1].split('|').map(p=>`<li>${esc(p)}</li>`).join('')}</ul><div class="ex"><b>Example:</b> ${esc(x[2])}</div>${x[3]?`<div class="why" style="margin-top:8px"><b>Go deeper:</b> ${esc(x[3])}</div>`:''}${x[4]?`<div class="ex" style="margin-top:6px"><b>Likely follow-up —</b> ${esc(x[4])}</div>`:''}</div></details>`).join('')}
+function star(i){S.star[i]?delete S.star[i]:S.star[i]=1;save();$('ih').textContent=Object.keys(S.star).length+' marked'}
+const DIAG='<div class="card"><b>Three-schema architecture</b><svg viewBox="0 0 360 190" width="100%" style="max-width:420px"><style>text{fill:var(--text);font:11px sans-serif}.b{fill:var(--chip);stroke:var(--bd)}</style><rect class="b" x="20" y="10" width="90" height="30" rx="6"/><text x="65" y="29" text-anchor="middle">View</text><rect class="b" x="135" y="10" width="90" height="30" rx="6"/><text x="180" y="29" text-anchor="middle">View</text><rect class="b" x="80" y="80" width="110" height="30" rx="6"/><text x="135" y="99" text-anchor="middle">Logical / Conceptual</text><rect class="b" x="90" y="150" width="90" height="30" rx="6"/><text x="135" y="169" text-anchor="middle">Physical</text><line x1="65" y1="40" x2="120" y2="80" stroke="var(--acc)"/><line x1="180" y1="40" x2="150" y2="80" stroke="var(--acc)"/><line x1="135" y1="110" x2="135" y2="150" stroke="var(--acc)"/></svg></div>'+'<div class="card"><b>Transaction states</b><svg viewBox="0 0 420 140" width="100%" style="max-width:500px"><style>text{fill:var(--text);font:10.5px sans-serif}.b{fill:var(--chip);stroke:var(--bd)}.a{stroke:var(--acc);fill:none;marker-end:url(#h)}</style><defs><marker id="h" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0L6,3L0,6" fill="var(--acc)"/></marker></defs><rect class="b" x="5" y="55" width="70" height="28" rx="14"/><text x="40" y="73" text-anchor="middle">Active</text><rect class="b" x="105" y="10" width="95" height="28" rx="14"/><text x="152" y="28" text-anchor="middle">Partially committed</text><rect class="b" x="105" y="100" width="70" height="28" rx="14"/><text x="140" y="118" text-anchor="middle">Failed</text><rect class="b" x="250" y="10" width="80" height="28" rx="14"/><text x="290" y="28" text-anchor="middle">Committed</text><rect class="b" x="205" y="100" width="70" height="28" rx="14"/><text x="240" y="118" text-anchor="middle">Aborted</text><rect class="b" x="340" y="55" width="75" height="28" rx="14"/><text x="377" y="73" text-anchor="middle">Terminated</text><path class="a" d="M75,65 L105,30"/><path class="a" d="M75,70 L105,105"/><path class="a" d="M152,38 L145,100"/><path class="a" d="M175,114 L205,114"/><path class="a" d="M200,24 L250,24"/><path class="a" d="M290,38 L377,55"/><path class="a" d="M275,114 L340,68"/></svg></div>'+'<div class="card"><b>ER notation</b><svg viewBox="0 0 420 100" width="100%" style="max-width:480px"><style>text{fill:var(--text);font:10.5px sans-serif}.b{fill:var(--chip);stroke:var(--acc)}</style><rect class="b" x="10" y="10" width="80" height="30"/><text x="50" y="29" text-anchor="middle">Entity</text><rect class="b" x="10" y="55" width="80" height="30"/><rect class="b" x="14" y="59" width="72" height="22" fill="none" stroke="var(--acc)"/><text x="50" y="74" text-anchor="middle">Weak entity</text><ellipse class="b" cx="150" cy="25" rx="45" ry="18"/><text x="150" y="29" text-anchor="middle">Attribute</text><ellipse class="b" cx="150" cy="70" rx="45" ry="18" stroke-dasharray="4 2"/><text x="150" y="74" text-anchor="middle">Derived</text><polygon class="b" points="280,10 320,25 280,40 240,25"/><text x="280" y="29" text-anchor="middle" font-size="9">Relationship</text><polygon class="b" points="390,10 415,25 390,40 365,25"/><rect x="368" y="13" width="44" height="24" fill="none" stroke="var(--acc)"/><text x="390" y="29" text-anchor="middle" font-size="8">Weak rel.</text></svg></div>';
+function renderCS(){const t=(h,r)=>`<details><summary>${h}</summary><div class="body">${r.map(x=>`<div class="row"><span>${esc(x[0])}</span><b style="text-align:right">${esc(x[1])}</b></div>`).join('')}</div></details>`;$('v-cs').innerHTML=`<div class="sub">Quick facts to skim before an interview.</div>`+DIAG+t('Keys',KY)+t('Normal forms',NF)+t('ACID',AC)+t('Anomalies',AN)+t('Isolation levels',IL)+t('Joins',JN)+t('Constraints',CT)+t('SQL clauses',CL)+t('Index types',IX)+t('Transaction states',ST)+t('SQL logical order',[['1','FROM / JOIN'],['2','WHERE'],['3','GROUP BY'],['4','HAVING'],['5','SELECT'],['6','ORDER BY'],['7','LIMIT / OFFSET']])+t('CAP',[['CP','MongoDB: consistent, may refuse'],['AP','Cassandra, DynamoDB: always answer'],['CA','Single-node RDBMS, no partition tolerance']])}
+let cur=null,timer=null;
+function renderTests(){$('v-tst').innerHTML=`<div class="sub">${Q.length} questions in ${TESTS.length} tests of ${TESTS[0].length}. Set your own time limit before you start.</div>`+retryCard()+TESTS.map((t,i)=>{const s=S.tests[i];return `<div class="card"><div class="row"><div><b>Test ${i+1}: ${TN[i][0]}</b> <span class="chip">${TN[i][1]}</span> <span class="chip">${t.length} questions</span><div class="sub">${s?`Best ${s.best}/${t.length} · ${s.att} attempt${s.att>1?'s':''}`:'Not attempted'}</div></div><div>Minutes <input type="number" id="m${i}" min="1" max="180" value="${t.length}"> <button class="btn pri" onclick="startTest(${i})">Start</button></div></div></div>`}).join('')}
+function startTest(t){const m=Math.max(1,parseInt($(t<0?'mr':'m'+t).value)||50);cur={t,L:t<0?sh(Object.keys(S.wrong).map(Number)).slice(0,50):TESTS[t],ans:{},flag:{},end:Date.now()+m*60000,m,left:m*60000,paused:0};renderExam();timer=setInterval(tick,1000);tick();scrollTo(0,0)}
+function renderExam(){$('v-tst').innerHTML=`<div class="sticky"><span class="tm" id="tm"></span><span id="cnt" class="sub"></span><button class="btn" onclick="pause()" id="pb">Pause</button><button class="btn pri" onclick="finish()">Submit</button></div>`+cur.L.map((qi,n)=>{const q=Q[qi];return `<div class="card"><div class="row"><b>${n+1}. ${esc(q.q)}</b><label class="sub" style="white-space:nowrap"><input type="checkbox" ${cur.flag[n]?'checked':''} onchange="cur.flag[${n}]=this.checked?1:0"> Flag</label></div>${vis(q)}${q.o.map((o,j)=>`<label class="opt"><input type="radio" name="q${n}" ${cur.ans[n]===j?'checked':''} onchange="cur.ans[${n}]=${j};upd()"> ${'ABCD'[j]}. ${esc(o)}</label>`).join('')}</div>`}).join('');upd()}
+const upd=()=>$('cnt').textContent=Object.keys(cur.ans).length+'/'+cur.L.length+' answered · '+Object.values(cur.flag).filter(Boolean).length+' flagged';
+function tick(){if(cur.paused)return;const l=Math.max(0,Math.round((cur.end-Date.now())/1000)),el=$('tm');if(!el)return;el.textContent=String(Math.floor(l/60)).padStart(2,'0')+':'+String(l%60).padStart(2,'0');el.classList.toggle('low',l<60);if(!l)finish()}
+function pause(){const b=$('pb');if(!cur.paused){cur.left=cur.end-Date.now();cur.paused=1;clearInterval(timer);b.textContent='Resume ('+esc(String(Math.max(0,Math.round(cur.left/60000))))+'m left)'}else{cur.end=Date.now()+cur.left;cur.paused=0;b.textContent='Pause';timer=setInterval(tick,1000);tick()}}
+function finish(){clearInterval(timer);let sc=0;const by={};cur.L.forEach((qi,n)=>{const q=Q[qi],ok=cur.ans[n]===q.a,z=S.sec[q.s]||(S.sec[q.s]={r:0,t:0}),bz=by[q.s]||(by[q.s]={r:0,t:0});z.t++;bz.t++;if(ok){sc++;z.r++;bz.r++;delete S.wrong[qi]}else S.wrong[qi]=1;});if(cur.t>=0){const p=S.tests[cur.t]||{best:0,att:0};p.best=Math.max(p.best,sc);p.att++;S.tests[cur.t]=p}save();cur.sc=sc;cur.by=by;cur.used=Math.round((Date.now()-(cur.end-cur.m*60000))/60000);renderResult('all')}
+function renderResult(f){const L=cur.L,pc=Math.round(cur.sc/L.length*100),bd=Object.entries(cur.by).sort((a,b)=>(a[1].r/a[1].t)-(b[1].r/b[1].t));$('v-tst').innerHTML=`<div class="card"><div class="big ${pc>=60?'ok':'bad'}">${cur.sc} / ${L.length}</div><div>${pc}% correct · ${L.length-Object.keys(cur.ans).length} unanswered · ${Math.min(cur.used,cur.m)} of ${cur.m} min used</div><div style="margin-top:10px"><b>By topic</b>${bd.map(([s,v])=>`<div class="row"><span>${esc(s)}</span><span class="${v.r/v.t<.6?'bad':'ok'}">${v.r}/${v.t} (${Math.round(v.r/v.t*100)}%)</span></div>`).join('')}</div><div style="margin-top:10px" class="row"><span><button class="btn ${f==='all'?'pri':''}" onclick="renderResult('all')">All answers</button> <button class="btn ${f==='w'?'pri':''}" onclick="renderResult('w')">Wrong only</button> <button class="btn ${f==='fl'?'pri':''}" onclick="renderResult('fl')">Flagged only</button></span><button class="btn" onclick="cur=null;renderTests()">Back to tests</button></div></div>`+L.map((qi,n)=>({q:Q[qi],n})).filter(x=>f==='all'||(f==='w'&&cur.ans[x.n]!==x.q.a)||(f==='fl'&&cur.flag[x.n])).map(({q,n})=>{const y=cur.ans[n],ok=y===q.a;return `<div class="card"><b>${ok?'<span class="ok">Correct</span>':y===undefined?'<span class="bad">Skipped</span>':'<span class="bad">Wrong</span>'} · ${n+1}. ${esc(q.q)}${cur.flag[n]?' 🚩':''}</b> <span class="chip">${esc(q.s)}</span>${vis(q)}${q.o.map((o,j)=>`<div class="opt ${j===q.a?'right':j===y?'wrong':''}">${'ABCD'[j]}. ${esc(o)}${j===q.a?' (correct)':j===y?' (your answer)':''}</div>`).join('')}<div class="why"><b>Why:</b> ${esc(q.e)}</div></div>`}).join('')}
+
+const SB_EX=[
+["All rows","SELECT * FROM emp;"],
+["Group by dept","SELECT dept, COUNT(*) AS n, AVG(sal) AS avg_sal FROM emp GROUP BY dept;"],
+["Join with orders","SELECT e.name, SUM(o.amount) AS total FROM emp e JOIN orders o ON e.id = o.emp_id GROUP BY e.name;"],
+["Above-average earners","SELECT name, sal FROM emp WHERE sal > (SELECT AVG(sal) FROM emp);"],
+["Rank by salary","SELECT e.name, e.sal, (SELECT COUNT(*)+1 FROM emp e2 WHERE e2.sal > e.sal) AS r FROM emp e ORDER BY r;"],
+["Employees with no orders","SELECT e.name FROM emp e LEFT JOIN orders o ON e.id = o.emp_id WHERE o.id IS NULL;"]
+];
+let sbInit=0;
+function ensureSB(){if(sbInit||typeof alasql==='undefined')return;try{
+alasql('DROP TABLE IF EXISTS emp');alasql('DROP TABLE IF EXISTS orders');
+alasql('CREATE TABLE emp (id INT, name STRING, dept STRING, sal INT, mgr INT)');
+alasql('CREATE TABLE orders (id INT, emp_id INT, amount INT)');
+alasql('INSERT INTO emp VALUES ?',[[1,'Asha','Eng',90,null],[2,'Ravi','Eng',70,1],[3,'Meera','Sales',60,null],[4,'Ken','Sales',50,3],[5,'Zoe','HR',65,null],[6,'Omar','Eng',55,1],[7,'Liu','Sales',72,3],[8,'Dev','HR',48,5]]);
+alasql('INSERT INTO orders VALUES ?',[[1,1,120],[2,1,80],[3,3,200],[4,5,60],[5,2,150],[6,7,90]]);
+sbInit=1}catch(e){}}
+function renderSB(){
+if(typeof alasql==='undefined'){$('v-sb').innerHTML='<div class="card">The SQL engine could not load (no internet connection reached the browser). Reload the page once you are online.</div>';return}
+ensureSB();
+$('v-sb').innerHTML=`<div class="sub">Practice on two sample tables: <b>emp</b>(id, name, dept, sal, mgr) and <b>orders</b>(id, emp_id, amount). Your changes reset with the button below.</div>
+<textarea id="sbq" rows="4">SELECT * FROM emp;</textarea>
+<div style="display:flex;gap:6px;overflow-x:auto;padding:2px 0 4px">${SB_EX.map(x=>`<button class="btn" style="flex:0 0 auto" onclick="$('sbq').value=${JSON.stringify(x[1])};runSQL()">${esc(x[0])}</button>`).join('')}</div>
+<div class="row" style="margin-top:8px"><button class="btn pri" onclick="runSQL()">Run</button><button class="btn" onclick="sbInit=0;ensureSB();runSQL()">Reset data</button></div>
+<div id="sbout" style="margin-top:10px"></div>`}
+function runSQL(){ensureSB();const q=$('sbq').value;try{const res=alasql(q);
+if(!Array.isArray(res)){$('sbout').innerHTML='<div class="card ok">Done.</div>';return}
+if(!res.length){$('sbout').innerHTML='<div class="card sub">0 rows.</div>';return}
+const cols=Object.keys(res[0]);
+$('sbout').innerHTML=`<div class="card"><div style="overflow-x:auto"><table><tr>${cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr>${res.map(r=>`<tr>${cols.map(c=>`<td>${r[c]===null||r[c]===undefined?'NULL':esc(r[c])}</td>`).join('')}</tr>`).join('')}</table></div><div class="sub" style="margin-top:6px">${res.length} row${res.length===1?'':'s'}</div></div>`
+}catch(e){$('sbout').innerHTML=`<div class="card bad">Error: ${esc(e.message||String(e))}</div>`}}
+let fc=null;
+function plandays(){return PLANDAYS||(PLANDAYS=Array.from({length:14},(_,d)=>({ts:TOP.slice(d*2,d*2+2).map(x=>x[0]),its:INT.slice(d*2,d*2+2).map(x=>x[0]),test:d%2===1?TN[Math.min(9,Math.floor(d/2))]:null})))}
+function dueCards(){const n=Date.now();return CARDS.filter(c=>{const r=S.cards[c.id];return !r||r.due<=n})}
+function renderFlash(){const d=dueCards().length;$('v-fl').innerHTML=`<div class="card"><b>${d} card${d===1?'':'s'} due</b><div class="sub">Definitions and interview answers, spaced out so you see weak cards more often.</div><button class="btn pri" style="margin-top:8px" onclick="startFlash()" ${d?'':'disabled'}>Study now</button></div>`}
+function startFlash(){fc={queue:sh(dueCards()).slice(0,30),i:0,show:0};flashCard()}
+function flashCard(){if(!fc||fc.i>=fc.queue.length){$('v-fl').innerHTML=`<div class="card"><b>Session done</b><div class="sub">${fc?fc.queue.length:0} cards reviewed.</div><button class="btn pri" style="margin-top:8px" onclick="fc=null;renderFlash()">Back</button></div>`;return}
+const c=fc.queue[fc.i];$('v-fl').innerHTML=`<div class="sub">${fc.i+1} / ${fc.queue.length}</div><div class="card"><b>${esc(c.q)}</b>${fc.show?`<div class="ex" style="margin-top:10px">${esc(c.a)}</div><div class="row" style="margin-top:10px"><button class="btn" onclick="rate(0)">Again</button><button class="btn" onclick="rate(1)">Hard</button><button class="btn" onclick="rate(2)">Good</button><button class="btn pri" onclick="rate(3)">Easy</button></div>`:`<button class="btn pri" style="margin-top:12px" onclick="fc.show=1;flashCard()">Show answer</button>`}</div>`}
+function rate(g){const c=fc.queue[fc.i],r=S.cards[c.id]||{iv:0,ef:2.5};if(g===0){r.iv=1;r.ef=Math.max(1.3,r.ef-.2)}else if(g===1){r.iv=Math.max(1,Math.round(r.iv*1.2)||1);r.ef=Math.max(1.3,r.ef-.05)}else if(g===2){r.iv=r.iv?Math.round(r.iv*r.ef):1}else{r.iv=Math.round((r.iv?r.iv*r.ef:2)*1.3);r.ef+=.1}r.due=Date.now()+r.iv*86400000;S.cards[c.id]=r;save();fc.i++;fc.show=0;flashCard()}
+function renderPlan(){const done=Object.keys(S.plan).length;$('v-pl').innerHTML=`<div class="sub">${done} / 14 days complete</div>`+bar(done/14*100)+plandays().map((d,i)=>`<div class="card"><div class="row"><b>Day ${i+1}</b><label class="sub"><input type="checkbox" ${S.plan[i]?'checked':''} onchange="togPlan(${i})"> Done</label></div><div class="body" style="padding:6px 0 0"><b>Revise</b><ul>${d.ts.map(x=>`<li>${esc(x)}</li>`).join('')||'<li>Review earlier topics</li>'}</ul><b>Interview Q&A</b><ul>${d.its.map(x=>`<li>${esc(x)}</li>`).join('')||'<li>Review earlier questions</li>'}</ul>${d.test?`<div class="ex"><b>Mock test:</b> ${esc(d.test[0])} (${d.test[1]})</div>`:''}</div></div>`).join('')}
+function togPlan(i){S.plan[i]?delete S.plan[i]:S.plan[i]=1;save();renderPlan()}
+function renderProg(){const d=Object.keys(S.done).length,ta=Object.keys(S.tests).length,w=Object.entries(S.sec).filter(x=>x[1].t).map(x=>[x[0],x[1].r/x[1].t,x[1].t]).sort((a,b)=>a[1]-b[1]).slice(0,8);$('v-prg').innerHTML=`<div class="card"><b>Topics revised: ${d} / ${TOP.length}</b>${bar(d/TOP.length*100)}<b>Tests attempted: ${ta} / ${TESTS.length}</b>${bar(ta/TESTS.length*100)}<b>Interview questions marked: ${Object.keys(S.star).length}</b><br><b>Mistakes saved for retry: ${Object.keys(S.wrong).length}</b><br><b>Flashcards due today: ${dueCards().length} / ${CARDS.length}</b><br><b>Study plan: ${Object.keys(S.plan).length} / 14 days</b></div><div class="card"><b>Test scores</b>${TESTS.map((t,i)=>{const s=S.tests[i];return `<div class="row"><span>Test ${i+1}: ${TN[i][0]}</span><span>${s?`best ${s.best}/${t.length} (${Math.round(s.best/t.length*100)}%), ${s.att} attempts`:'not attempted'}</span></div>`}).join('')}</div><div class="card"><b>Weak areas to revise</b>${w.length?w.map(x=>`<div class="row"><span>${esc(x[0])}</span><span class="${x[1]<.6?'bad':'ok'}">${Math.round(x[1]*100)}% of ${x[2]}</span></div>`).join(''):'<div class="sub">Take a test and your weakest sections show here.</div>'}</div><button class="btn" onclick="if(confirm('Reset all progress?')){S={done:{},star:{},tests:{},sec:{},wrong:{},cards:{},plan:{}};save();renderRev();renderInt();renderProg()}">Reset progress</button>`}
+renderRev();renderInt();renderCS();show('rev');
+</script>
+<script src="dbms_pdf_notes.js"></script>
+<script src="pdf-notes-viewer.js"></script>
+</body></html>

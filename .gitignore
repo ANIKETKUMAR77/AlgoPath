@@ -1,0 +1,22 @@
+# SQLite database & WAL files (contains users, password hashes, and sessions)
+dsa_roadmap.db
+dsa_roadmap.db-wal
+dsa_roadmap.db-shm
+*.db-journal
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environment & secrets
+.env
+.env.*
+
+# Logs & OS junk
+*.log
+.DS_Store
+Thumbs.db
+
+# Local backup file (not served by server.py)
+DSA_backup.html
